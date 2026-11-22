@@ -91,12 +91,15 @@ export function buildCallNotification(call: CallNotification): BuiltEmail {
     ? `${badge}: ${subjectWho}`
     : `Nytt samtal: ${subjectWho}`)
 
+  const flagLabels = [...(call.urgent ? ['Brådskande'] : []), ...(call.business ? ['Företag'] : [])]
+  const heading = call.callerName ?? 'Okänd uppringare'
+
   const textLines = [
-    `Nytt samtal till ${call.businessName}`,
-    formatWhen(call.startedAt),
+    ...(flagLabels.length ? [flagLabels.join(' · '), ''] : []),
+    heading,
+    `Nytt samtal till ${call.businessName}, ${formatWhen(call.startedAt)}`,
     '',
-    ...(badge ? [badge.toUpperCase(), ''] : []),
-    ...(call.callerName ? [`Namn: ${call.callerName}`] : []),
+    ...(badge ? [badge, ''] : []),
     ...(call.promisedCallback ? [`Utlovad återuppringning: ${call.promisedCallback}`] : []),
     ...(ringUpp ? [`Ring upp på: ${ringUpp}`] : []),
     `${ringUpp ? 'Ringde från' : 'Telefon'}: ${number}`,
@@ -104,71 +107,73 @@ export function buildCallNotification(call: CallNotification): BuiltEmail {
     ...(call.contactNote ? [call.contactNote, ''] : []),
     call.summary,
     '',
-    `Öppna samtalet: ${call.url}`,
+    `Öppna samtalet i BOS: ${call.url}`,
   ]
+
+  // Märkena först i mejlet, starka färger så de syns i förhandsvisningen.
+  const FLAG_STYLE: Record<string, string> = {
+    Brådskande: 'background:#B91C1C;color:#ffffff;',
+    Företag: 'background:#B45309;color:#ffffff;',
+  }
+  const flagsHtml = flagLabels.map(l =>
+    `<span style="display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border-radius:6px;${FLAG_STYLE[l]}font-size:14px;font-weight:700;">${esc(l)}</span>`,
+  ).join('')
 
   const html = `<!doctype html>
 <html lang="sv">
 <body style="margin:0;padding:24px 12px;background:#f4f2f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#151313;">
   <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e6e1ee;">
     <tr>
-      <td style="padding:20px 24px;border-bottom:1px solid #eeeaf4;">
-        <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.12em;color:#7C3AED;">
-          Loopr · samtalsnotis
-        </p>
-        <p style="margin:4px 0 0;font-size:18px;font-weight:700;">Nytt samtal till ${esc(call.businessName)}</p>
-        <p style="margin:2px 0 0;font-size:13px;color:#6b6676;">${esc(formatWhen(call.startedAt))}</p>
+      <td style="padding:22px 24px 18px;border-bottom:1px solid #eeeaf4;${call.urgent ? 'border-top:5px solid #B91C1C;' : ''}">
+        ${flagsHtml ? `<div style="margin:0 0 10px;">${flagsHtml}</div>` : ''}
+        <p style="margin:0;font-size:14px;color:#6b6676;">Nytt samtal till ${esc(call.businessName)}</p>
+        <h1 style="margin:4px 0 0;font-size:26px;line-height:1.2;font-weight:800;color:#151313;">${esc(heading)}</h1>
+        <p style="margin:4px 0 0;font-size:14px;color:#6b6676;">${esc(formatWhen(call.startedAt))}</p>
       </td>
     </tr>
-    ${badge ? `<tr>
-      <td style="padding:16px 24px 0;">
-        <span style="display:inline-block;padding:6px 12px;border-radius:20px;background:#A855F7;color:#ffffff;font-size:13px;font-weight:700;">
-          ${esc(badge)}
-        </span>
-      </td>
-    </tr>` : ''}
     <tr>
-      <td style="padding:16px 24px 0;">
-        ${call.callerName ? `<p style="margin:0 0 6px;font-size:17px;font-weight:700;">${esc(call.callerName)}</p>` : ''}
-        ${ringUpp ? `<p style="margin:0 0 8px;font-size:16px;">
-          <span style="display:block;font-size:12px;font-weight:700;color:#5b21b6;">Ring upp på</span>
-          <a href="tel:${esc(ringUpp)}" style="color:#7C3AED;text-decoration:none;font-weight:700;">${esc(ringUpp)}</a>
+      <td style="padding:18px 24px 0;">
+        ${ringUpp ? `<p style="margin:0 0 10px;">
+          <span style="display:block;font-size:13px;color:#6b6676;">Ring upp på</span>
+          <a href="tel:${esc(ringUpp)}" style="font-size:20px;color:#7C3AED;text-decoration:none;font-weight:700;">${esc(ringUpp)}</a>
         </p>` : ''}
-        ${ringUpp ? '<span style="display:block;font-size:12px;color:#6b6676;">Ringde från</span>' : ''}
-        <p style="margin:0;font-size:16px;">
+        <p style="margin:0;">
+          <span style="display:block;font-size:13px;color:#6b6676;">${ringUpp ? 'Ringde från' : 'Telefon'}</span>
           ${telHref
-            ? `<a href="tel:${esc(telHref)}" style="color:#7C3AED;text-decoration:none;font-weight:700;">${esc(number)}</a>`
-            : `<span style="color:#6b6676;">${esc(number)}</span>`}
+            ? `<a href="tel:${esc(telHref)}" style="font-size:${ringUpp ? '16px' : '20px'};color:#7C3AED;text-decoration:none;font-weight:700;">${esc(number)}</a>`
+            : `<span style="font-size:16px;color:#6b6676;">${esc(number)}</span>`}
         </p>
       </td>
     </tr>
     ${call.promisedCallback ? `<tr>
-      <td style="padding:14px 24px 0;">
-        <p style="margin:0;padding:10px 12px;border-radius:10px;background:#f3eefe;font-size:14.5px;color:#151313;">
-          <strong style="color:#5b21b6;">Utlovad återuppringning:</strong> ${esc(call.promisedCallback)}
+      <td style="padding:16px 24px 0;">
+        <p style="margin:0;padding:12px 14px;border-radius:10px;background:#f3eefe;font-size:15px;color:#151313;">
+          <span style="display:block;font-size:13px;color:#5b21b6;font-weight:700;">Utlovad återuppringning</span>
+          ${esc(call.promisedCallback)}
         </p>
       </td>
     </tr>` : ''}
-    ${call.contactNote ? `<tr>
-      <td style="padding:14px 24px 0;">
-        <p style="margin:0;font-size:15px;font-weight:600;line-height:1.45;">${esc(call.contactNote)}</p>
+    ${badge || call.contactNote ? `<tr>
+      <td style="padding:16px 24px 0;">
+        ${badge ? `<p style="margin:0 0 4px;font-size:13px;color:#5b21b6;font-weight:700;">${esc(badge)}</p>` : ''}
+        ${call.contactNote ? `<p style="margin:0;font-size:16px;font-weight:600;line-height:1.45;">${esc(call.contactNote)}</p>` : ''}
       </td>
     </tr>` : ''}
     <tr>
       <td style="padding:12px 24px 0;">
-        <p style="margin:0;font-size:14.5px;line-height:1.6;color:#413d4a;">${esc(call.summary)}</p>
+        <p style="margin:0;font-size:15px;line-height:1.6;color:#413d4a;">${esc(call.summary)}</p>
       </td>
     </tr>
     <tr>
       <td style="padding:22px 24px 26px;">
-        <a href="${esc(call.url)}" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#7C3AED;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;">
-          Öppna samtalet
+        <a href="${esc(call.url)}" style="display:inline-block;padding:13px 24px;border-radius:10px;background:#7C3AED;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;">
+          Öppna samtalet i BOS
         </a>
       </td>
     </tr>
   </table>
   <p style="max-width:520px;margin:14px auto 0;font-size:11.5px;line-height:1.5;color:#8a8494;text-align:center;">
-    Du får det här mejlet för att adressen är inställd för notiser på er Loopr-sida.
+    Skickat av Loopr åt ${esc(call.businessName)}. Du får mejlet för att adressen är inställd för notiser på er Loopr-sida.
     Ändra eller stäng av under ”Ert konto”.
   </p>
 </body>
