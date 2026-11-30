@@ -294,14 +294,12 @@ export default function AgentDetailPage() {
   // Calls tab state
   const [callLogs, setCallLogs] = useState<CallLog[]>([])
   const [callLogsLoading, setCallLogsLoading] = useState(false)
-  const [webhookUrl, setWebhookUrl] = useState('')
 
   // Public "prova agenten live" demo link (app/prova/[shareId])
   const [publicDemoUrl, setPublicDemoUrl] = useState('')
   const [generatingDemoLink, setGeneratingDemoLink] = useState(false)
   const [demoLinkError, setDemoLinkError] = useState('')
   const [demoLinkCopied, setDemoLinkCopied] = useState(false)
-  const [generatingWebhook, setGeneratingWebhook] = useState(false)
   const [airtableTableName, setAirtableTableName] = useState('')
   const [syncingAirtable, setSyncingAirtable] = useState(false)
   const [airtableResult, setAirtableResult] = useState<{ ok: boolean; message: string } | null>(null)
@@ -365,7 +363,6 @@ export default function AgentDetailPage() {
         setPropTitle(a.business_name ? `AI-lösning för ${a.business_name}` : '')
         setPropTagline((a.services ?? '').split('\n').filter(Boolean)[0] ?? '')
         // Calls tab
-        setWebhookUrl(a.webhook_token ? `${window.location.origin}/api/webhooks/${a.webhook_token}` : '')
         setPublicDemoUrl(a.public_share_id ? `${window.location.origin}/prova/${a.public_share_id}` : '')
         setAirtableTableName(a.airtable_table_name ?? '')
         setLoading(false)
@@ -923,24 +920,7 @@ export default function AgentDetailPage() {
     if (fixResult.suggestedField === 'goals') setGoals(fixResult.suggestedValue)
   }
 
-  // ── Calls tab — webhook + Airtable ─────────────────────────────────────
-  async function generateWebhook() {
-    setGeneratingWebhook(true)
-    try {
-      const res = await fetch('/api/webhooks/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ agentId: id }),
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Okänt fel')
-      setWebhookUrl(data.url)
-    } catch (err) {
-      setAirtableResult({ ok: false, message: err instanceof Error ? err.message : String(err) })
-    }
-    setGeneratingWebhook(false)
-  }
-
+  // ── Calls tab — Airtable ───────────────────────────────────────────────
   async function saveAirtableTableName() {
     await supabase.from('agents').update({ airtable_table_name: airtableTableName || null }).eq('id', id)
   }
@@ -2290,40 +2270,9 @@ export default function AgentDetailPage() {
         </div>
       )}
 
-      {/* ── Calls tab — webhook + Airtable + log ─────────────────────────── */}
+      {/* ── Calls tab — Airtable + log ──────────────────────────────────── */}
       {activeTab === 'calls' && (
         <div className="space-y-4">
-          <Panel padding="p-5" className="space-y-3" tiltMaxAngle={6}>
-            <p className="font-semibold" style={{ color: 'var(--cream)' }}>Webhook</p>
-            <p className="text-xs" style={{ color: 'var(--slate)' }}>
-              POST:a samtalsdata hit så hamnar det i loggen nedan — för Zapier, en egen integration, eller ett test-curl.
-            </p>
-            {webhookUrl ? (
-              <div className="flex items-center gap-2 flex-wrap">
-                <code className="flex-1 text-xs px-3 py-2 rounded-lg overflow-x-auto min-w-0" style={{ backgroundColor: 'rgba(255,255,255,0.05)', color: 'var(--cream)' }}>
-                  {webhookUrl}
-                </code>
-                <button
-                  onClick={() => navigator.clipboard.writeText(webhookUrl)}
-                  className="text-xs px-3 py-2 rounded-lg font-semibold transition-colors hover:bg-white/5"
-                  style={{ color: 'var(--slate)', border: '1px solid rgba(255,255,255,0.1)' }}
-                >
-                  Kopiera
-                </button>
-              </div>
-            ) : (
-              <p className="text-sm" style={{ color: 'var(--slate)' }}>Ingen webhook genererad än.</p>
-            )}
-            <button
-              onClick={generateWebhook}
-              disabled={generatingWebhook}
-              className="px-4 py-2 rounded-lg text-sm font-semibold transition-all disabled:opacity-40"
-              style={{ backgroundColor: 'rgba(168,85,247,0.2)', color: 'var(--brick)', border: '1px solid rgba(168,85,247,0.3)' }}
-            >
-              {generatingWebhook ? '⟳ Genererar…' : webhookUrl ? '↻ Generera ny webhook' : '+ Generate Webhook'}
-            </button>
-          </Panel>
-
           <Panel padding="p-5" className="space-y-3" tiltMaxAngle={6}>
             <p className="font-semibold" style={{ color: 'var(--cream)' }}>Airtable-synk</p>
             <p className="text-xs" style={{ color: 'var(--slate)' }}>

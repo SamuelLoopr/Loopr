@@ -36,8 +36,7 @@ export async function createSupabaseServerClient() {
 /**
  * Acts as the backend itself, for the handful of routes that legitimately serve
  * people with no session: the public share links (/api/public-agent/*), the
- * landing-page voice demo, the Twilio incoming-call webhook and the per-agent
- * inbound webhook.
+ * landing-page voice demo, and the Twilio incoming-call webhook.
  *
  * Those routes run on the server but have always used NEXT_PUBLIC_SUPABASE_ANON_KEY
  * — the same key that ships to every browser. That is why `agents` cannot simply
