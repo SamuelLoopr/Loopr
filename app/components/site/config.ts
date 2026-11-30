@@ -5,13 +5,9 @@
 export const SALES_PHONE_DISPLAY = '076-685 13 36'
 export const SALES_PHONE_TEL = '+46766851336'
 
-// TODO(Samuel): klistra in Cal.com-länken som säljlinjen använder.
-// Tills dess går "Boka 15 minuter" till ett förifyllt mejl, så knappen
-// aldrig leder till en trasig sida.
-export const BOOKING_URL = ''
-export const BOOKING_HREF =
-  BOOKING_URL ||
-  'mailto:samuel@tryloopr.se?subject=Boka%2015%20minuter%20om%20Loopr'
+// Samma Cal.com-händelse (15 min) som säljlinjen bokar via API:t.
+export const BOOKING_URL = 'https://cal.com/samuel-hallson-wtqbxs/15min'
+export const BOOKING_HREF = BOOKING_URL
 
 export const CONTACT = {
   company: 'Loopr',
