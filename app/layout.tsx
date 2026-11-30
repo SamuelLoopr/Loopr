@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
-import ColorBends from './components/ColorBends'
+import SiteBackground from './components/SiteBackground'
 
 export const metadata: Metadata = {
   title: 'Loopr — AI-receptionist & Recensionsautomation',
@@ -13,17 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* No inline style here — see the `body` rule in globals.css. */}
       <body>
         {/* Animated background — fixed, behind everything */}
-        <ColorBends
-          color="#A855F7"
-          speed={0.2}
-          frequency={1.0}
-          noise={0.15}
-          bandWidth={0.14}
-          rotation={90}
-          fadeTop={0.75}
-          iterations={1}
-          intensity={1.3}
-        />
+        <SiteBackground />
 
         {/* All page content sits above the background */}
         <div style={{ position: 'relative', zIndex: 10, minHeight: '100vh' }}>
