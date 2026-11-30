@@ -25,6 +25,8 @@ export interface RateLimitGroup {
 export const RATE_LIMITS: RateLimitGroup[] = [
   { prefix: '/api/public-agent', name: 'bos', windowSeconds: 600, max: 300 },
   { prefix: '/api/public', name: 'public', windowSeconds: 600, max: 60 },
+  // Röstdemot på /om-loopr kostar ElevenLabs-krediter per start.
+  { prefix: '/api/loopr-demo/voice', name: 'demo', windowSeconds: 600, max: 10 },
 ]
 
 const TIMEOUT_MS = 800
