@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 }
 
 const INCLUDED = [
-  ['Svarar dygnet runt', 'Kvällar, helger och lunch. Även när alla redan pratar i telefon.'],
-  ['Naturlig svenska', 'Lugn och vänlig röst som förstår vad kunden vill.'],
+  ['Svarar dygnet runt', 'Kvällar, helger och lunchtid, även när alla andra redan pratar i telefon.'],
+  ['Naturlig svenska', 'En lugn och vänlig röst som förstår vad kunden vill.'],
   ['Mejl efter varje samtal', 'Namn, nummer och ärende, direkt i inkorgen.'],
   ['Översikt över alla ärenden', 'Se vilka samtal som är hanterade och vilka som väntar.'],
   ['Brådskande samtal markeras', 'Det som inte kan vänta syns först.'],
@@ -44,11 +44,11 @@ const INCLUDED = [
 const FAQ = [
   [
     'Hur låter den?',
-    'Ring 076-685 13 36 och hör själv. Den pratar naturlig svenska, säger att den är en digital receptionist och drivs av AI.',
+    'Ring 076-685 13 36 och hör själv. Den pratar naturlig svenska och säger att den är en digital receptionist. Den drivs av AI.',
   ],
   [
     'Vad händer om den inte kan svara på en fråga?',
-    'Den hittar aldrig på. Den antecknar frågan och lovar att någon på kontoret ringer tillbaka. Ni får ärendet på mejl direkt.',
+    'Den hittar aldrig på något. Den antecknar frågan och lovar att någon på kontoret ringer tillbaka. Ni får ärendet på mejl direkt.',
   ],
   [
     'Är det säkert och GDPR-anpassat?',
@@ -102,11 +102,11 @@ export default function HomePage() {
             </li>
             <li className={s.step}>
               <h3>Den tar ärendet</h3>
-              <p>Vem som ringer, vad det gäller och när det passar att bli uppringd. Inga påhittade svar.</p>
+              <p>Den frågar vem som ringer, vad det gäller och när det passar att bli uppringd. Den hittar aldrig på svar.</p>
             </li>
             <li className={s.step}>
               <h3>Ni får ett mejl direkt</h3>
-              <p>Med namn, nummer och ärende. Brådskande samtal syns först, så ni vet vem ni ska ringa.</p>
+              <p>Med namn, nummer och ärende. Brådskande samtal syns först, så att ni vet vem ni ska ringa.</p>
             </li>
           </ol>
         </div>
@@ -133,8 +133,8 @@ export default function HomePage() {
               <dd>{CASE.caseShareOver30s}&nbsp;%</dd>
             </div>
             <div className={`${s.figure} ${s.figureWide}`} style={{ display: 'flex', flexDirection: 'column' }}>
-              <dt>Sedan {CASE.everyCallSince}</dt>
-              <dd>Varje samtal har fått svar.</dd>
+              <dt>inga missade samtal</dt>
+              <dd>Sedan {CASE.everyCallSince} har varje samtal fått svar.</dd>
             </div>
           </dl>
         </div>

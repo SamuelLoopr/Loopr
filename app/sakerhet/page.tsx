@@ -26,13 +26,13 @@ const SUBPROCESSORS: { name: string; role: string; data: string; where: string; 
   },
   {
     name: 'ElevenLabs',
-    role: 'Röst och samtal: tal till text, svar och röst',
-    data: 'Ljud och utskrift av samtalet (sparas i 30 dagar)',
+    role: 'Röst och samtal: gör om tal till text, formulerar svar och talar',
+    data: 'Ljudinspelning och utskrift av samtalet (sparas i 30 dagar)',
     where: 'USA',
   },
   {
     name: 'Anthropic',
-    role: 'Sammanfattning av samtalet till mejlet och översikten',
+    role: 'Sammanfattar samtalet till mejlet och översikten',
     data: 'Utskrift av samtalet',
     where: 'USA',
   },
@@ -45,7 +45,7 @@ const SUBPROCESSORS: { name: string; role: string; data: string; where: string; 
   {
     name: 'Vercel',
     role: 'Drift av webbplatsen och översikten',
-    data: 'Data passerar vid visning och i serverfunktioner',
+    data: 'Data passerar när sidor visas och i serverfunktioner',
     where: 'kontrolleras (troligen USA)',
     check: true,
   },
@@ -73,7 +73,7 @@ export default function SecurityPage() {
 
         <h2>Lagringstid</h2>
         <ul>
-          <li>Utskrifter och ljud av samtal raderas efter 30 dagar, både hos Loopr och hos ElevenLabs.</li>
+          <li>Utskrifter och ljudinspelningar av samtal raderas efter 30 dagar, både hos Loopr och hos ElevenLabs.</li>
           <li>Sammanfattningen av ärendet sparas i upp till 365 dagar, så att ni kan se historiken i översikten.</li>
           <li>Raderingen körs automatiskt varje natt.</li>
         </ul>

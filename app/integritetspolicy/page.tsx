@@ -39,9 +39,9 @@ export default function PrivacyPage() {
           uppgifterna enligt företagets instruktioner och vårt personuppgiftsbiträdesavtal.
         </p>
         <ul>
-          <li><strong>Vilka uppgifter:</strong> ditt telefonnummer, ljud och utskrift av samtalet, och det du berättar, till exempel namn och ärende.</li>
+          <li><strong>Vilka uppgifter:</strong> ditt telefonnummer, ljudinspelning och utskrift av samtalet, och det du berättar, till exempel namn och ärende.</li>
           <li><strong>Varför:</strong> så att företaget kan ringa tillbaka och hjälpa dig.</li>
-          <li><strong>Hur länge:</strong> ljud och utskrift raderas efter 30 dagar. Sammanfattningen av ärendet sparas i upp till 365 dagar.</li>
+          <li><strong>Hur länge:</strong> ljudinspelning och utskrift raderas efter 30 dagar. Sammanfattningen av ärendet sparas i upp till 365 dagar.</li>
           <li><strong>Dina rättigheter:</strong> vänd dig till företaget du ringde. Vi hjälper dem att svara.</li>
         </ul>
         <p>Receptionisten säger i början av samtalet att den är digital.</p>
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
           <li><strong>Vilka uppgifter:</strong> namn, företag, telefonnummer, mejladress och vad vi pratat om.</li>
           <li><strong>Varför:</strong> för att svara dig, boka möten och skicka information du bett om. Rättslig grund är berättigat intresse, eller avtal om du blir kund.</li>
           <li><strong>Hur länge:</strong> utskrifter av samtal raderas efter 30 dagar. Kontaktuppgifter sparas så länge vi har kontakt, och raderas om du ber om det.</li>
-          <li>Vi säljer aldrig uppgifter och ringer aldrig upp någon som inte bett om det.</li>
+          <li>Vi säljer aldrig uppgifter och ringer aldrig upp någon som inte har bett om det.</li>
         </ul>
 
         <h2>Leverantörer</h2>
