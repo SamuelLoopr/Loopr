@@ -117,7 +117,7 @@ export default function HomePage() {
         <div className={`${s.wrap} ${s.case}`}>
           <div>
             <p className={s.eyebrow}>Kundcase</p>
-            <h2 id="kundcase" className={s.h2}>Ett Veteranpoolen-kontor i Göteborg</h2>
+            <h2 id="kundcase" className={s.h2}>Ett serviceföretag i Göteborg</h2>
             <p className={s.lead}>
               Sedan oktober svarar Loopr när ingen på kontoret hinner. Siffrorna kommer direkt från
               samtalen.

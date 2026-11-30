@@ -19,7 +19,7 @@ export const CONTACT = {
   phoneTel: '+46702560622',
 }
 
-// Veteranpoolen-kontoret, linje …3290. Räknat 30 nov; sista kontroll av
+// Kundcaset (namnges inte), linje …3290. Räknat 30 nov; sista kontroll av
 // novembersiffran görs efter midnatt innan publicering.
 export const CASE = {
   answeredInNovember: 126,
