@@ -9,7 +9,7 @@ import { isEmailConfigured, sendEmail, type SendResult } from '@/lib/email'
 // verktyget säger då till agenten att Samuel mejlar i stället.
 
 const VIDEO_URL = '[YOUTUBE-LÄNK]'
-const BOOKING_URL = '[CAL.COM-LÄNK]'
+const BOOKING_URL = 'https://cal.com/samuel-hallson-wtqbxs/15min'
 
 const CONTACT_NAME = 'Samuel Hallson'
 const CONTACT_EMAIL = 'samuel@tryloopr.se'
