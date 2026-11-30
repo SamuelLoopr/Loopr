@@ -133,7 +133,7 @@ export default function HomePage() {
               <dd>{CASE.caseShareOver30s}&nbsp;%</dd>
             </div>
             <div className={`${s.figure} ${s.figureWide}`} style={{ display: 'flex', flexDirection: 'column' }}>
-              <dt>inga missade samtal</dt>
+              <dt>100&nbsp;% besvarade</dt>
               <dd>Sedan {CASE.everyCallSince} har varje samtal fått svar.</dd>
             </div>
           </dl>
