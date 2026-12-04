@@ -14,6 +14,11 @@ import hemtjanst from './branscher/hemtjanst-och-hushallsnara-tjanster'
 import tradgard from './branscher/tradgard'
 import bilverkstad from './branscher/bilverkstad'
 import dacktjanst from './branscher/dacktjanst'
+import frisor from './branscher/frisor-och-salong'
+import skonhet from './branscher/skonhet-och-hudvard'
+import tandlakare from './branscher/tandlakare'
+import kiropraktor from './branscher/kiropraktor-och-fysioterapi'
+import veterinar from './branscher/veterinar'
 import goteborg from './stader/goteborg'
 
 export const INDUSTRIES: IndustryPage[] = [
@@ -29,6 +34,11 @@ export const INDUSTRIES: IndustryPage[] = [
   tradgard,
   bilverkstad,
   dacktjanst,
+  frisor,
+  skonhet,
+  tandlakare,
+  kiropraktor,
+  veterinar,
 ]
 export const CITIES: CityPage[] = [goteborg]
 
