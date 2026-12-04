@@ -19,6 +19,11 @@ import skonhet from './branscher/skonhet-och-hudvard'
 import tandlakare from './branscher/tandlakare'
 import kiropraktor from './branscher/kiropraktor-och-fysioterapi'
 import veterinar from './branscher/veterinar'
+import redovisning from './branscher/redovisningsbyra'
+import advokat from './branscher/advokat-och-juridik'
+import maklare from './branscher/maklare'
+import fastighet from './branscher/fastighetsforvaltning'
+import itSupport from './branscher/it-support'
 import goteborg from './stader/goteborg'
 
 export const INDUSTRIES: IndustryPage[] = [
@@ -39,6 +44,11 @@ export const INDUSTRIES: IndustryPage[] = [
   tandlakare,
   kiropraktor,
   veterinar,
+  redovisning,
+  advokat,
+  maklare,
+  fastighet,
+  itSupport,
 ]
 export const CITIES: CityPage[] = [goteborg]
 
