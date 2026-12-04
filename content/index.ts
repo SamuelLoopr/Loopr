@@ -9,6 +9,11 @@ import lassmed from './branscher/lassmed'
 import byggOchHantverkare from './branscher/bygg-och-hantverkare'
 import maleri from './branscher/maleri'
 import takarbeten from './branscher/takarbeten'
+import stadOchFlytt from './branscher/stad-och-flytt'
+import hemtjanst from './branscher/hemtjanst-och-hushallsnara-tjanster'
+import tradgard from './branscher/tradgard'
+import bilverkstad from './branscher/bilverkstad'
+import dacktjanst from './branscher/dacktjanst'
 import goteborg from './stader/goteborg'
 
 export const INDUSTRIES: IndustryPage[] = [
@@ -19,6 +24,11 @@ export const INDUSTRIES: IndustryPage[] = [
   byggOchHantverkare,
   maleri,
   takarbeten,
+  stadOchFlytt,
+  hemtjanst,
+  tradgard,
+  bilverkstad,
+  dacktjanst,
 ]
 export const CITIES: CityPage[] = [goteborg]
 
