@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'node:crypto'
 import { createSupabaseServiceClient } from '@/lib/supabase-server'
 import { alertOngoingLongCalls } from '@/lib/long-calls'
+import { recoverStuckCalls } from '@/lib/stuck-calls'
 import { logCronRun } from '@/lib/cron-runs'
 
 // Var tionde minut (vercel.json, kräver Vercel Pro): varnar om en linje varit
@@ -14,7 +15,7 @@ import { logCronRun } from '@/lib/cron-runs'
 // Samma skydd som de andra cron-routerna.
 
 export const dynamic = 'force-dynamic'
-export const maxDuration = 20
+export const maxDuration = 60
 
 const SECRET_HEADER = 'x-loopr-cron-secret'
 
@@ -41,8 +42,13 @@ export async function GET(req: NextRequest) {
   const ranAt = new Date()
   const supabase = createSupabaseServiceClient()
   const { stuck, alert } = await alertOngoingLongCalls(supabase)
+  // Samtal som fastnat som in_progress (lib/stuck-calls.ts). Räknas in i samma
+  // rad i cron_runs: tabellens check tillåter bara 'health' och 'long_calls'.
+  const recovered = await recoverStuckCalls(supabase)
+  const recoveredProblems = recovered.found === null ? 1 : (recovered.stillStuck ?? 0) + recovered.closedAsError
   // stuck null = 46elks gick inte att läsa: loggas som ett problem.
-  const ok = stuck === 0
-  await logCronRun(supabase, { job: 'long_calls', ranAt, ok, problems: stuck ?? 1, alert, durationMs: Date.now() - ranAt.getTime() })
-  return NextResponse.json({ ok, stuck })
+  const problems = (stuck ?? 1) + recoveredProblems
+  const ok = problems === 0
+  await logCronRun(supabase, { job: 'long_calls', ranAt, ok, problems, alert: alert ?? recovered.alert, durationMs: Date.now() - ranAt.getTime() })
+  return NextResponse.json({ ok, stuck, recovered })
 }

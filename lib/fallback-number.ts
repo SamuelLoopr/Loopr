@@ -44,10 +44,19 @@ export function connectAction(sipUri: string, fallback: string | null, nextUrl: 
   return { connect: sipUri, next: nextUrl }
 }
 
-/** Vad after-connect svarar: reserven om benet var kort, annars lägg på. */
-export function afterConnectAction(fallback: string | null, startedAtMs: number, nowMs: number): Record<string, unknown> {
+/**
+ * Vad after-connect svarar. 46elks skickar `result` till next: "failed" eller
+ * "busy" betyder att benet till ElevenLabs aldrig kom upp (som 30 nov 15:11),
+ * och då går samtalet till reserven direkt, oavsett tid. Vid "success" (eller
+ * inget result) gäller som förut: reserven bara om benet var kort.
+ */
+export function afterConnectAction(
+  fallback: string | null, startedAtMs: number, nowMs: number, result?: string | null,
+): Record<string, unknown> {
+  if (!fallback) return { hangup: 'busy' }
+  if (result === 'failed' || result === 'busy') return { connect: fallback }
   const seconds = (nowMs - startedAtMs) / 1000
-  if (fallback && Number.isFinite(seconds) && seconds >= 0 && seconds < FALLBACK_WITHIN_S) return { connect: fallback }
+  if (Number.isFinite(seconds) && seconds >= 0 && seconds < FALLBACK_WITHIN_S) return { connect: fallback }
   return { hangup: 'busy' }
 }
 

@@ -33,14 +33,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
   const supabase = createSupabaseServiceClient()
   const { data: known } = await supabase.from('phone_numbers').select('agent_id').eq('phone_number', parsed.e164).maybeSingle()
   const fallback = known?.agent_id ? await loadFallback(supabase, known.agent_id as string, parsed.e164) : null
-  const action = afterConnectAction(fallback, started, Date.now())
+  const result = fields.result?.trim() || null
+  const action = afterConnectAction(fallback, started, Date.now(), result)
 
   const seconds = Math.round((Date.now() - started) / 1000)
   if ('connect' in action) {
-    console.log(`[46elks/after-connect] Benet till ElevenLabs varade ${seconds} s — kopplar till reserven (samtal ${fields.callid ?? '?'})`)
-    await sendOpsAlert(supabase, 'call_failed', `ElevenLabs släppte ett samtal till …${parsed.e164.slice(-4)} efter ${seconds} s. Det kopplades till reservnumret.`)
+    console.log(`[46elks/after-connect] Benet till ElevenLabs: ${result ?? 'inget result'}, ${seconds} s — kopplar till reserven (samtal ${fields.callid ?? '?'})`)
+    await sendOpsAlert(supabase, 'call_failed', `ElevenLabs släppte ett samtal till …${parsed.e164.slice(-4)} (${result ?? 'inget result'}, ${seconds} s). Det kopplades till reservnumret.`)
   } else {
-    console.log(`[46elks/after-connect] Benet varade ${seconds} s — lägger på (samtal ${fields.callid ?? '?'})`)
+    console.log(`[46elks/after-connect] Benet: ${result ?? 'inget result'}, ${seconds} s — lägger på (samtal ${fields.callid ?? '?'})`)
   }
   return NextResponse.json(action)
 }
