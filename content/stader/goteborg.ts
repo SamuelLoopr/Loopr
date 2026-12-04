@@ -17,6 +17,9 @@ const page: CityPage = {
     paragraphs: [
       'Ett företag med kunder från Torslanda till Angered och Mölndal lägger mycket tid i bilen. Det är svårt att ta ett nytt samtal mitt i trafiken på Tingstadstunneln eller när man bär in verktyg hos en kund i Majorna.',
       'På mindre kontor är det samma sak med möten och kunder på plats. När den som brukar svara är upptagen hamnar samtalet i röstbrevlådan, och de flesta ringer hellre någon annan än lämnar ett meddelande.',
+      'Det byggs och renoveras mycket i Göteborg. Nya kvarter växer fram på Hisingen och längs älven, och i villaområdena i Askim, Hovås och på Hisingen bygger många om. Det ger många samtal till hantverkare, elektriker och rörmokare, och kunderna väljer ofta den som svarar eller hör av sig först.',
+      'Hösten och vintern på västkusten ger också sina toppar. Blåst och regn gör att takpannor lossnar, källare tar in vatten och fönster behöver tätas. Då ringer många samtidigt, och den som har en receptionist missar inga ärenden även när det är som mest att göra.',
+      'Göteborg har också många små kontor, kliniker och salonger där personalen har kunder framför sig. En frisör i Linnéstaden eller en redovisningsbyrå vid Järntorget kan inte lämna en kund för att svara.',
       'Loopr svarar på svenska och förstår vad kunden vill, även när det gäller lokala platser och adresser. Ni behåller ert nummer och kopplar bara vidare de samtal ni inte hinner ta.',
     ],
   },
@@ -34,6 +37,10 @@ const page: CityPage = {
     [
       'Är det en AI-receptionist?',
       'Ja, den drivs av AI. Den säger själv i början av samtalet att den är en digital receptionist och att samtalet skrivs ner.',
+    ],
+    [
+      'Passar det för vår bransch?',
+      'Det passar de flesta små företag som får samtal de inte hinner ta, från hantverkare och städfirmor till kliniker och byråer. Under Alla branscher finns exempel för just er.',
     ],
     [
       'Hur kommer vi igång?',

@@ -30,6 +30,10 @@ import goteborg from './stader/goteborg'
 import stockholm from './stader/stockholm'
 import malmo from './stader/malmo'
 import uppsala from './stader/uppsala'
+import vasteras from './stader/vasteras'
+import orebro from './stader/orebro'
+import linkoping from './stader/linkoping'
+import umea from './stader/umea'
 
 export const INDUSTRIES: IndustryPage[] = [
   vvs,
@@ -57,7 +61,7 @@ export const INDUSTRIES: IndustryPage[] = [
   skadedjur,
   begravning,
 ]
-export const CITIES: CityPage[] = [goteborg, stockholm, malmo, uppsala]
+export const CITIES: CityPage[] = [goteborg, stockholm, malmo, uppsala, vasteras, orebro, linkoping, umea]
 
 export const industryBySlug = (slug: string) => INDUSTRIES.find(p => p.slug === slug)
 export const cityBySlug = (slug: string) => CITIES.find(p => p.slug === slug)
