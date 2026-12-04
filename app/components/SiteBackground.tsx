@@ -7,11 +7,13 @@ import ColorBends from './ColorBends'
 // public site (start page, integritetspolicy, sakerhet) is a light, quiet page
 // and skips it, which also keeps it fast on phones. Every other route renders
 // exactly what the root layout rendered before.
-const QUIET_PATHS = new Set(['/', '/integritetspolicy', '/sakerhet'])
+const QUIET_PATHS = new Set(['/', '/integritetspolicy', '/sakerhet', '/branscher'])
+// Bransch- och stadssidorna (content/) använder samma ljusa mall.
+const QUIET_PREFIXES = ['/bransch/', '/stad/']
 
 export default function SiteBackground() {
   const pathname = usePathname()
-  if (QUIET_PATHS.has(pathname)) return null
+  if (QUIET_PATHS.has(pathname) || QUIET_PREFIXES.some(p => pathname.startsWith(p))) return null
   return (
     <ColorBends
       color="#A855F7"

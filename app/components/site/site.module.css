@@ -202,3 +202,32 @@
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
 }
+
+/* SEO-sidor (/bransch, /stad, /branscher) */
+.breadcrumb { font-size: 14px; color: var(--muted); padding-top: 20px; }
+.breadcrumb a { color: var(--muted); }
+.callList { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 0; }
+.callList li { padding: 18px 0; border-top: 1px solid var(--line); }
+.callList li:last-child { border-bottom: 1px solid var(--line); }
+.callList strong { display: block; font-size: 18px; }
+.callList span { color: var(--muted); }
+.dialog { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.dialog li { padding: 12px 16px; border-radius: 14px; max-width: 34em; }
+.dialogReceptionist { background: var(--accent-soft); }
+.dialogKund { background: var(--paper); border: 1px solid var(--line); justify-self: end; }
+.dialogWho { display: block; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.exampleMail { margin-top: 20px; padding: 14px 16px; border-left: 4px solid var(--urgent); background: var(--paper); border-radius: 0 10px 10px 0; }
+.linkList { margin-top: 48px; }
+.linkListTitle { font-size: 19px; margin: 0 0 8px; }
+.linkList ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.linkList a {
+  display: inline-block; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 999px;
+  text-decoration: none; font-weight: 600; background: var(--paper);
+}
+.linkList a:hover { border-color: var(--accent); color: var(--accent); }
+.cards { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+.cards a { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); text-decoration: none; }
+.cards a:hover { border-color: var(--accent); }
+.cards strong { display: block; font-size: 18px; }
+.cards span { color: var(--muted); font-size: 15px; }
+@media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
