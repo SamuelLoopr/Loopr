@@ -4,9 +4,22 @@
 import type { CityPage, IndustryPage } from './types'
 import vvs from './branscher/vvs'
 import bemanning from './branscher/bemanning'
+import elektriker from './branscher/elektriker'
+import lassmed from './branscher/lassmed'
+import byggOchHantverkare from './branscher/bygg-och-hantverkare'
+import maleri from './branscher/maleri'
+import takarbeten from './branscher/takarbeten'
 import goteborg from './stader/goteborg'
 
-export const INDUSTRIES: IndustryPage[] = [vvs, bemanning]
+export const INDUSTRIES: IndustryPage[] = [
+  vvs,
+  bemanning,
+  elektriker,
+  lassmed,
+  byggOchHantverkare,
+  maleri,
+  takarbeten,
+]
 export const CITIES: CityPage[] = [goteborg]
 
 export const industryBySlug = (slug: string) => INDUSTRIES.find(p => p.slug === slug)
