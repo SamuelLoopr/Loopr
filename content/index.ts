@@ -24,7 +24,12 @@ import advokat from './branscher/advokat-och-juridik'
 import maklare from './branscher/maklare'
 import fastighet from './branscher/fastighetsforvaltning'
 import itSupport from './branscher/it-support'
+import skadedjur from './branscher/skadedjur'
+import begravning from './branscher/begravningsbyra'
 import goteborg from './stader/goteborg'
+import stockholm from './stader/stockholm'
+import malmo from './stader/malmo'
+import uppsala from './stader/uppsala'
 
 export const INDUSTRIES: IndustryPage[] = [
   vvs,
@@ -49,8 +54,10 @@ export const INDUSTRIES: IndustryPage[] = [
   maklare,
   fastighet,
   itSupport,
+  skadedjur,
+  begravning,
 ]
-export const CITIES: CityPage[] = [goteborg]
+export const CITIES: CityPage[] = [goteborg, stockholm, malmo, uppsala]
 
 export const industryBySlug = (slug: string) => INDUSTRIES.find(p => p.slug === slug)
 export const cityBySlug = (slug: string) => CITIES.find(p => p.slug === slug)
