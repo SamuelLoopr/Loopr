@@ -48,7 +48,6 @@ const PROTECTED_PAGES = [
 //   /api/public-agent/*        public share links (/prova, /master)
 //   /api/loopr-demo/voice      the voice demo on the public /om-loopr page
 //   /api/twilio/incoming-call  Twilio's webhook for live inbound calls
-//   /api/webhooks/[token]      inbound call data, authenticated by its own token
 //   /api/46elks/[token]/incoming-call
 //                              46elks voice_start for the Swedish number,
 //                              authenticated by an unguessable token + their
@@ -83,7 +82,6 @@ const PROTECTED_API = [
   '/api/twilio/purchase-number',
   '/api/twilio/release-number',
   '/api/twilio/search-numbers',
-  '/api/webhooks/generate',
 ]
 
 // Protected, but exempt from the paywall. A blocked account still needs

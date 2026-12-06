@@ -92,18 +92,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
 
-  // Headern är frivillig att konfigurera, men när den ÄR satt hos oss måste
-  // den stämma. Annars vore det tysta skyddet värdelöst.
+  // Fail closed: saknas ELEVENLABS_INIT_SECRET i miljön avvisas anropet, i
+  // stället för att tyst släppa igenom med bara token i URL:en.
   const expectedSecret = process.env.ELEVENLABS_INIT_SECRET?.trim()
-  if (expectedSecret) {
-    const got = req.headers.get(SECRET_HEADER)?.trim()
-    // Bara under ett byte av hemligheten: den förra godtas tills ElevenLabs
-    // skickar den nya. Tas bort ur miljön när bytet är klart.
-    const previous = process.env.ELEVENLABS_INIT_SECRET_PREVIOUS?.trim()
-    if (!got || !(equals(expectedSecret, got) || (Boolean(previous) && equals(previous!, got)))) {
-      console.warn('[conversation-init] Avvisad: hemlig header saknas eller stämmer inte')
-      return NextResponse.json({ error: 'Not found' }, { status: 404 })
-    }
+  const got = req.headers.get(SECRET_HEADER)?.trim()
+  // Bara under ett byte av hemligheten: den förra godtas tills ElevenLabs
+  // skickar den nya. Tas bort ur miljön när bytet är klart.
+  const previous = process.env.ELEVENLABS_INIT_SECRET_PREVIOUS?.trim()
+  if (!expectedSecret || !got || !(equals(expectedSecret, got) || (Boolean(previous) && equals(previous!, got)))) {
+    console.warn(`[conversation-init] Avvisad: ${expectedSecret ? 'hemlig header saknas eller stämmer inte' : 'ELEVENLABS_INIT_SECRET saknas i miljön'}`)
+    return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
 
   let body: InitRequest = {}
