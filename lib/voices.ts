@@ -23,5 +23,5 @@ export const VOICE_OPTIONS: VoiceOption[] = [
   { id: 'tPrL2xYfkQnwJhHMMdRM', name: 'Saga – nuvarande demoröst', note: 'Kvinna. Den röst demot på /om-loopr använder i dag. Med som jämförelse.' },
 ]
 
-/** Rösten demot använder tills en ny är vald (nuvarande demoröst). */
-export const DEMO_VOICE_ID = 'tPrL2xYfkQnwJhHMMdRM'
+/** Rösten demot använder: Sanna, samma som säljlinjen sedan 17 dec. */
+export const DEMO_VOICE_ID = '4xkUqaR9MYOJHoaC1Nak'
