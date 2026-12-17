@@ -1,32 +1,29 @@
-import { VOICE_OPTIONS, VOICE_SAMPLE_TEXT, DEMO_VOICE_ID } from '@/lib/voices'
+import { fetchSwedishVoices } from '@/lib/voice-library'
+import RostLista from './RostLista'
 
-// Intern sida: lyssna på samma testmening med varje kandidatröst.
-// Proverna är förgenererade (eleven_flash_v2_5, samma modell som telefonagenterna
-// brukar köra), så sidan kostar inga krediter att besöka.
+// Intern sida (bakom inloggning): alla svenska röster i ElevenLabs
+// röstbibliotek med deras färdiga förhandslyssning. Inget ljud genereras.
 export const metadata = { title: 'Röstval – Loopr', robots: { index: false } }
+// Renderas vid besök (inte vid build), så ett tillfälligt fel aldrig cachas.
+export const dynamic = 'force-dynamic'
+// Första hämtningen av ~28 sidor tar ~25 s; därefter cachat i ett dygn.
+export const maxDuration = 60
 
-export default function RostvalPage() {
+export default async function RostvalPage() {
+  let voices
+  try {
+    voices = await fetchSwedishVoices()
+  } catch (e) {
+    return <p className="text-sm">Kunde inte hämta röstbiblioteket: {(e as Error).message}</p>
+  }
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-4xl">
       <h1 className="text-2xl font-semibold mb-2">Röstval</h1>
       <p className="text-sm opacity-70 mb-6">
-        Samma mening med varje röst. Lyssna gärna i telefonhögtalare eller med hörlurar på låg volym,
-        så som kunderna hör den.
+        {voices.length} svenska röster från ElevenLabs röstbibliotek. Förhandslyssningen är ElevenLabs egen
+        och kostar inga krediter. ”Välj” sparar bara i din lista i den här webbläsaren – ingen agent ändras.
       </p>
-      <blockquote className="text-sm italic border-l-2 pl-3 mb-8 opacity-80">{VOICE_SAMPLE_TEXT}</blockquote>
-      <ul className="space-y-6">
-        {VOICE_OPTIONS.map(v => (
-          <li key={v.id} className="rounded-xl border border-white/10 p-4">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="font-medium">{v.name}</h2>
-              {v.id === DEMO_VOICE_ID && <span className="text-xs opacity-60">används i demot nu</span>}
-            </div>
-            <p className="text-sm opacity-70 mb-3">{v.note}</p>
-            <audio controls preload="none" src={`/api/admin/rostprov/${v.id}`} className="w-full" />
-            <p className="text-xs opacity-50 mt-2">Röst-id: {v.id}</p>
-          </li>
-        ))}
-      </ul>
+      <RostLista voices={voices} />
     </div>
   )
 }
