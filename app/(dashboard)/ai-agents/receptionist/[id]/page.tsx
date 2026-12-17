@@ -1045,7 +1045,7 @@ export default function AgentDetailPage() {
       await navigator.mediaDevices.getUserMedia({ audio: true })
 
       // 3. Dynamic import to avoid SSR issues, start session
-      const { Conversation } = await import('@11labs/client')
+      const { Conversation } = await import('@elevenlabs/client')
       const conv = await Conversation.startSession({
         signedUrl: data.signedUrl,
         overrides: {

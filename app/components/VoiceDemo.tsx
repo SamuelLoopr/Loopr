@@ -96,7 +96,7 @@ export default function VoiceDemo({
 
       await navigator.mediaDevices.getUserMedia({ audio: true })
 
-      const { Conversation } = await import('@11labs/client')
+      const { Conversation } = await import('@elevenlabs/client')
       const voiceIdValid = !!data.voiceId && /^[a-zA-Z0-9]{18,24}$/.test(data.voiceId)
 
       const conv = await Conversation.startSession({

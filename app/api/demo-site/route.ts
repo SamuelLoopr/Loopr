@@ -15,6 +15,9 @@ import { DEMO_VOICE_ID } from '@/lib/voices'
 // Samtalet körs mot samma ElevenLabs-agent som röstdemot på /om-loopr, med
 // prompt, hälsning och röst som överstyrning per samtal. Agenten ändras inte.
 
+/** ElevenLabs-agenten för webbdemon på startsidan. Inte hemlig. */
+const DEMO_AGENT_ID = 'agent_6001ma2srspgf1yteg8txdkrm1kj'
+
 export const runtime = 'nodejs'
 export const maxDuration = 30
 
@@ -40,7 +43,9 @@ export async function POST(req: Request) {
   }
 
   const apiKey = process.env.ELEVENLABS_API_KEY
-  const agentId = process.env.ELEVENLABS_AGENT_ID
+  // Egen demo-agent (Sanna, eleven_v4_turbo, max 120 s, inga verktyg, ingen
+  // webhook, kräver signerad url). Delas inte med någon telefonlinje.
+  const agentId = process.env.ELEVENLABS_DEMO_AGENT_ID?.trim() || DEMO_AGENT_ID
   if (!apiKey || !agentId) {
     return NextResponse.json({ error: 'Demot är inte tillgängligt just nu.' }, { status: 503 })
   }

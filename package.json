@@ -8,8 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
-    "@11labs/client": "^0.2.0",
     "@anthropic-ai/sdk": "^0.129.0",
+    "@elevenlabs/client": "^1.44.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.45.0",
     "gsap": "^3.15.0",
