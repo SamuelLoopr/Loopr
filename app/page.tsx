@@ -1,18 +1,27 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import s from './components/site/site.module.css'
-import { SiteShell, CallButtons } from './components/site/SiteShell'
-import { CASE, SITE_URL } from './components/site/config'
+import Link from 'next/link'
+import { Fraunces } from 'next/font/google'
+import s from './components/v2/v2.module.css'
+import { BOOKING_HREF, CASE, CONTACT, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SITE_URL } from './components/site/config'
+import { CountUp, RevealObserver } from './components/v2/Reveal'
+import { THEME_SCRIPT, ThemeSwitch } from './components/v2/ThemeSwitch'
+import { DemoSite } from './components/v2/DemoSite'
 
-// Public start page for tryloopr.se: Loopr as a digital receptionist for small
-// offices. The old agency start page lives on at /byra, unchanged.
+// Startsidan för tryloopr.se, version 2 (grenen webb-v2).
 //
-// Copy rules: always "digital receptionist", no prices, short warm sentences.
-// Only claims that are verified (see /sakerhet for where data is processed).
+// Två varianter i samma kod: A = ljus bas med mörk hero och mörk demosektion,
+// B = helmörk. ?theme=light / ?theme=dark väljer; en växel syns i preview.
+//
+// Textregler: "digital receptionist", inga kundnamn, inga priser, inga
+// påhittade siffror eller citat. Receptionisten pratar bara svenska och
+// kopplar inte vidare samtal på begäran — lova inget annat.
+
+const display = Fraunces({ subsets: ['latin'], weight: ['500'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' })
 
 const TITLE = 'Loopr – digital receptionist som svarar när ni inte hinner'
 const DESCRIPTION =
-  'Loopr svarar i telefon åt ert kontor på naturlig svenska, tar ärendet och mejlar er direkt. Ring och testa själv.'
+  'Loopr svarar i telefon åt ert företag på naturlig svenska, tar ärendet och mejlar er direkt. Testa med er egen hemsida eller ring och hör själv.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,192 +40,276 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og-loopr.png'] },
 }
 
-const INCLUDED = [
-  ['Svarar dygnet runt', 'Kvällar, helger och lunchtid, även när alla andra redan pratar i telefon.'],
-  ['Naturlig svenska', 'En lugn och vänlig röst som förstår vad kunden vill.'],
-  ['Mejl efter varje samtal', 'Namn, nummer och ärende, direkt i inkorgen.'],
-  ['Översikt över alla ärenden', 'Se vilka samtal som är hanterade och vilka som väntar.'],
-  ['Brådskande samtal markeras', 'Det som inte kan vänta syns först.'],
-  ['Utskrifter raderas efter 30 dagar', 'GDPR-anpassat, med personuppgiftsbiträdesavtal.'],
-  ['Ändringar ingår', 'Nya öppettider eller ny hälsning? Säg till, så fixar vi det.'],
+const STEPS = [
+  ['Ni kopplar vidare', 'Samtal ni inte hinner ta går till receptionisten, till exempel när ingen svarar eller efter stängning. Ni behåller ert nummer.'],
+  ['Den svarar direkt', 'En lugn röst på naturlig svenska hälsar med ert företagsnamn och säger att den är en digital receptionist.'],
+  ['Den tar ärendet', 'Vem ringer, vad gäller det och när passar det att bli uppringd. Den hittar aldrig på svar.'],
+  ['Ni får ett mejl', 'Direkt efter samtalet: namn, nummer och ärende. Brådskande samtal syns först.'],
+] as const
+
+const DOES = [
+  ['Svarar dygnet runt', 'Kvällar, helger och lunch. Tar flera samtal samtidigt, så ingen får upptaget.'],
+  ['Antecknar ärendet', 'Namn, nummer, vad det gäller och när kunden vill bli uppringd.'],
+  ['Svarar på enkla frågor', 'Öppettider, adress och vad ni gör, utifrån det ni har bestämt.'],
+  ['Markerar det som brådskar', 'Det som inte kan vänta hamnar överst i mejlet och i översikten.'],
+  ['Mejlar er direkt', 'Ett tydligt mejl efter varje samtal, och alla samtal i en översikt.'],
+  ['Raderar utskrifter efter 30 dagar', 'GDPR-anpassat, med personuppgiftsbiträdesavtal.'],
+] as const
+
+const DOES_NOT = [
+  'Kopplar inte vidare samtal på begäran. Den tar ärendet och ni ringer tillbaka.',
+  'Pratar bara svenska.',
+  'Hittar aldrig på priser, tider eller löften.',
 ] as const
 
 const FAQ = [
-  [
-    'Hur låter den?',
-    'Ring 076-685 13 36 och hör själv. Den pratar naturlig svenska och säger att den är en digital receptionist. Den drivs av AI.',
-  ],
-  [
-    'Vad händer om den inte kan svara på en fråga?',
-    'Den hittar aldrig på något. Den antecknar frågan och lovar att någon på kontoret ringer tillbaka. Ni får ärendet på mejl direkt.',
-  ],
-  [
-    'Är det säkert och GDPR-anpassat?',
-    'Ja. Vi skriver ett personuppgiftsbiträdesavtal med er, utskrifter raderas efter 30 dagar och bara ni och Loopr kan se era samtal i översikten. På sidan Säkerhet ser du vilka leverantörer vi använder och var data behandlas.',
-  ],
-  [
-    'Hur kommer vi igång?',
-    'Vi pratar i 15 minuter om hur ni vill att samtalen ska tas emot. Sedan bygger vi er receptionist, ni provar den, och den är igång inom en vecka.',
-  ],
-  [
-    'Behöver vi byta telefonnummer?',
-    'Nej. Ni behåller ert nummer och kopplar vidare samtalen, till exempel när ingen svarar eller efter stängning.',
-  ],
-  [
-    'Kan den hantera brådskande ärenden?',
-    'Ja. Brådskande samtal markeras tydligt i mejlet, så att ni ser dem först och kan ringa upp direkt.',
-  ],
+  ['Hur låter den?', `Testa demon ovan med er egen hemsida, eller ring ${SALES_PHONE_DISPLAY}. Den pratar naturlig svenska och säger att den är en digital receptionist. Den drivs av AI.`],
+  ['Vad händer om den inte kan svara på en fråga?', 'Den hittar aldrig på något. Den antecknar frågan och säger att någon ringer tillbaka. Ni får ärendet på mejl direkt.'],
+  ['Kan den koppla samtalet till oss?', 'Nej. Receptionisten tar ärendet och ni ringer tillbaka när det passar. Brådskande samtal markeras så att ni ser dem först.'],
+  ['Behöver vi byta telefonnummer?', 'Nej. Ni behåller ert nummer och kopplar vidare de samtal ni inte hinner ta, till exempel när ingen svarar eller efter stängning.'],
+  ['Är det säkert och GDPR-anpassat?', 'Ja. Vi skriver ett personuppgiftsbiträdesavtal med er och utskrifter raderas efter 30 dagar. På sidan Säkerhet ser du vilka leverantörer vi använder och var data behandlas.'],
+  ['Hur kommer vi igång?', 'Vi pratar i 15 minuter om hur ni vill att samtalen ska tas emot. Sedan bygger vi er receptionist, ni provar den, och den är igång inom en vecka.'],
 ] as const
 
 export default function HomePage() {
   return (
-    <SiteShell>
-      {/* 1. Hero */}
-      <section className={s.hero} aria-labelledby="hero-title">
-        <div className={`${s.wrap} ${s.heroGrid}`}>
-          <div>
-            <p className={s.eyebrow}>Digital receptionist för kontor</p>
-            <h1 id="hero-title" className={s.heroTitle}>
-              Varje samtal blir besvarat, <em>även när ni inte hinner.</em>
-            </h1>
-            <p className={s.lead}>
-              Loopr svarar i telefon när ni sitter i möte, äter lunch eller har stängt. Kunden får svar,
-              och ni får ärendet på mejl.
-            </p>
-            <CallButtons />
-            <p className={s.note}>Ringer du numret pratar du med Looprs egen digitala receptionist.</p>
-          </div>
-          <MailExample />
-        </div>
-      </section>
+    <div className={`${s.page} ${display.variable}`}>
+      <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      <RevealObserver />
+      <a href="#innehall" className={s.skip}>Hoppa till innehållet</a>
 
-      {/* 2. Så fungerar det */}
-      <section className={`${s.section} ${s.sectionAlt}`} aria-labelledby="sa-fungerar">
-        <div className={s.wrap}>
-          <p className={s.eyebrow}>Så fungerar det</p>
-          <h2 id="sa-fungerar" className={s.h2}>Tre steg, varje gång någon ringer.</h2>
-          <ol className={s.steps}>
-            <li className={s.step}>
-              <h3>Den svarar på svenska</h3>
-              <p>Ni kopplar vidare samtalen ni inte hinner ta. Receptionisten svarar direkt, vänligt och lugnt.</p>
-            </li>
-            <li className={s.step}>
-              <h3>Den tar ärendet</h3>
-              <p>Den frågar vem som ringer, vad det gäller och när det passar att bli uppringd. Den hittar aldrig på svar.</p>
-            </li>
-            <li className={s.step}>
-              <h3>Ni får ett mejl direkt</h3>
-              <p>Med namn, nummer och ärende. Brådskande samtal syns först, så att ni vet vem ni ska ringa.</p>
-            </li>
-          </ol>
+      <header className={s.header}>
+        <div className={`${s.wrap} ${s.headerInner}`}>
+          <Link href="/" aria-label="Loopr, till startsidan" className={s.logo}>
+            <Image src="/logo.png" alt="Loopr" width={84} height={31} priority />
+          </Link>
+          <nav className={s.nav} aria-label="Huvudmeny">
+            <a href="#sa-fungerar">Så fungerar det</a>
+            <a href="#demo">Demo</a>
+            <a href="#fragor">Frågor</a>
+          </nav>
+          <a className={`${s.btn} ${s.btnSmall}`} href={BOOKING_HREF}>Boka 15 min</a>
         </div>
-      </section>
+      </header>
 
-      {/* 3. Kundcase */}
-      <section className={s.section} aria-labelledby="kundcase">
-        <div className={`${s.wrap} ${s.case}`}>
-          <div>
-            <p className={s.eyebrow}>Kundcase</p>
-            <h2 id="kundcase" className={s.h2}>Ett serviceföretag i Göteborg</h2>
-            <p className={s.lead}>
-              Sedan oktober svarar Loopr när ingen på kontoret hinner. Siffrorna kommer direkt från
-              samtalen.
-            </p>
-          </div>
-          <dl className={s.figures}>
-            <div className={s.figure} style={{ display: 'flex', flexDirection: 'column' }}>
-              <dt>samtal besvarade i november</dt>
-              <dd>{CASE.answeredInNovember}</dd>
+      <main id="innehall">
+        {/* Hero */}
+        <section className={`${s.band} ${s.hero}`} aria-labelledby="hero-title">
+          <div className={s.heroGlow} aria-hidden="true" />
+          <div className={`${s.wrap} ${s.heroGrid}`}>
+            <div className={s.heroText}>
+              <p className={s.eyebrow}>Digital receptionist för små företag</p>
+              <h1 id="hero-title" className={s.h1}>
+                Varje samtal blir besvarat, <em>även när ni inte hinner.</em>
+              </h1>
+              <p className={s.lead}>
+                Loopr svarar i telefon när ni är hos en kund, äter lunch eller har stängt. Kunden får svar på
+                svenska, och ni får ärendet på mejl.
+              </p>
+              <div className={s.actions}>
+                <a className={`${s.btn} ${s.btnPrimary}`} href="#demo">Testa demon</a>
+                <a className={`${s.btn} ${s.btnGhost}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
+                <a className={`${s.btn} ${s.btnGhost}`} href={BOOKING_HREF}>Boka 15 min</a>
+              </div>
+              <p className={s.note}>Ringer du numret pratar du med Looprs egen digitala receptionist.</p>
             </div>
-            <div className={s.figure} style={{ display: 'flex', flexDirection: 'column' }}>
-              <dt>av samtalen längre än 30 sekunder blev ett ärende att ringa upp</dt>
-              <dd>{CASE.caseShareOver30s}&nbsp;%</dd>
-            </div>
-            <div className={`${s.figure} ${s.figureWide}`} style={{ display: 'flex', flexDirection: 'column' }}>
-              <dt>100&nbsp;% besvarade</dt>
-              <dd>Sedan {CASE.everyCallSince} har varje samtal fått svar.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* 4. Varför */}
-      <section className={`${s.section} ${s.sectionAlt}`} aria-labelledby="varfor">
-        <div className={`${s.narrow} ${s.why}`}>
-          <Image
-            src="/samuel.jpg"
-            alt="Samuel Hallson, grundare av Loopr"
-            width={320}
-            height={320}
-            className={s.portrait}
-            sizes="160px"
-          />
-          <div className={s.prose}>
-            <h2 id="varfor" className={s.h2}>Varför jag byggde Loopr</h2>
-            <p>
-              Jag heter Samuel Hallson, är 18 år och bor i Göteborg. När jag pratade med små kontor såg jag
-              samma sak överallt: telefonen ringer när alla är upptagna, på lunch eller efter stängning. Ingen
-              hinner svara.
-            </p>
-            <p>Varje missat samtal kan vara en kund som ringer någon annan i stället. Det tycker jag är onödigt.</p>
-            <p>
-              Därför byggde jag Loopr. Målet är enkelt: små företag ska alltid kunna svara, utan att anställa
-              någon extra.
-            </p>
-            <p className={s.signature}>— Samuel</p>
+            <CallVisual />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 5. Det här ingår */}
-      <section className={s.section} aria-labelledby="ingar">
-        <div className={s.narrow}>
-          <p className={s.eyebrow}>Det här ingår</p>
-          <h2 id="ingar" className={s.h2}>Allt ni behöver för att aldrig missa ett samtal.</h2>
-          <ul className={s.included}>
-            {INCLUDED.map(([title, text]) => (
-              <li key={title}>
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </li>
-            ))}
+        <div className={s.strip}>
+          <ul className={s.wrap}>
+            <li>Naturlig svenska</li>
+            <li>Mejl efter varje samtal</li>
+            <li>Ni behåller ert nummer</li>
+            <li>GDPR-anpassat</li>
+            <li>Igång inom en vecka</li>
           </ul>
         </div>
-      </section>
 
-      {/* 6. FAQ */}
-      <section className={`${s.section} ${s.sectionAlt}`} aria-labelledby="fragor">
-        <div className={s.narrow}>
-          <p className={s.eyebrow}>Vanliga frågor</p>
-          <h2 id="fragor" className={s.h2}>Bra att veta</h2>
-          <div className={s.faq}>
-            {FAQ.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
+        {/* Så fungerar det */}
+        <section className={s.section} aria-labelledby="sa-fungerar">
+          <div className={s.wrap}>
+            <p className={s.eyebrow} data-reveal>Så fungerar det</p>
+            <h2 id="sa-fungerar" className={s.h2} data-reveal>Från ringsignal till mejl, steg för steg.</h2>
+            <ol className={s.steps}>
+              {STEPS.map(([t, d], i) => (
+                <li key={t} className={s.step} data-reveal style={{ ['--d' as string]: `${i * 90}ms` }}>
+                  <span className={s.stepNum} aria-hidden="true">{i + 1}</span>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 7. Avslutning */}
-      <section className={`${s.section} ${s.closing}`} aria-labelledby="avslut">
-        <div className={s.narrow}>
-          <h2 id="avslut" className={s.h2}>Hör själv hur det låter.</h2>
-          <p className={s.lead}>Ring numret och prata med receptionisten, eller boka 15 minuter med Samuel.</p>
-          <CallButtons />
+        {/* Vad receptionisten gör */}
+        <section className={`${s.section} ${s.sectionAlt}`} aria-labelledby="vad-den-gor">
+          <div className={`${s.wrap} ${s.doesGrid}`}>
+            <div>
+              <p className={s.eyebrow} data-reveal>Vad receptionisten gör</p>
+              <h2 id="vad-den-gor" className={s.h2} data-reveal>En receptionist som aldrig går på lunch.</h2>
+              <ul className={s.cards}>
+                {DOES.map(([t, d], i) => (
+                  <li key={t} className={s.card} data-reveal style={{ ['--d' as string]: `${(i % 2) * 80}ms` }}>
+                    <strong>{t}</strong>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className={s.doesNot} data-reveal>
+                <strong>Det här gör den inte</strong>
+                <ul>{DOES_NOT.map(t => <li key={t}>{t}</li>)}</ul>
+              </div>
+            </div>
+            <div data-reveal>
+              <MailExample />
+            </div>
+          </div>
+        </section>
+
+        {/* Demo */}
+        <section id="demo" className={`${s.band} ${s.demo}`} aria-labelledby="demo-title">
+          <div className={`${s.wrap} ${s.demoGrid}`}>
+            <div>
+              <p className={s.eyebrow} data-reveal>Testa med er egen hemsida</p>
+              <h2 id="demo-title" className={s.h2} data-reveal>Hör hur er receptionist skulle låta.</h2>
+              <p className={s.lead} data-reveal>
+                Skriv in er webbadress. Vi läser vad ni gör, era öppettider och kontaktuppgifter, och bygger en
+                tillfällig receptionist. Sedan pratar du med den i webbläsaren, som om du ringde till ert eget företag.
+              </p>
+            </div>
+            <div data-reveal>
+              <DemoSite />
+            </div>
+          </div>
+        </section>
+
+        {/* Kundcase */}
+        <section className={s.section} aria-labelledby="kundcase">
+          <div className={s.wrap}>
+            <p className={s.eyebrow} data-reveal>Kundcase</p>
+            <h2 id="kundcase" className={s.h2} data-reveal>Ett serviceföretag i Göteborg</h2>
+            <p className={s.lead} data-reveal>
+              Receptionisten svarar när ingen på kontoret hinner. Siffrorna kommer direkt från samtalen.
+            </p>
+            <dl className={s.figures}>
+              <div className={s.figure} data-reveal>
+                <dd><CountUp to={CASE.answeredInNovember} /></dd>
+                <dt>samtal besvarade i november</dt>
+              </div>
+              <div className={s.figure} data-reveal style={{ ['--d' as string]: '90ms' }}>
+                <dd><CountUp to={CASE.caseShareOver30s} suffix={'\u00a0%'} /></dd>
+                <dt>av samtalen längre än 30 sekunder blev ett ärende att ringa upp</dt>
+              </div>
+              <div className={s.figure} data-reveal style={{ ['--d' as string]: '180ms' }}>
+                <dd>100&nbsp;%</dd>
+                <dt>av samtalen besvarade sedan {CASE.everyCallSince}</dt>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        {/* Varför */}
+        <section className={`${s.section} ${s.sectionAlt}`} aria-labelledby="varfor">
+          <div className={`${s.narrow} ${s.why}`} data-reveal>
+            <Image src="/samuel.jpg" alt="Samuel Hallson, grundare av Loopr" width={320} height={320} className={s.portrait} sizes="140px" />
+            <div className={s.prose}>
+              <h2 id="varfor" className={s.h2}>Varför jag byggde Loopr</h2>
+              <p>
+                Jag heter Samuel Hallson, är 18 år och bor i Göteborg. När jag pratade med små företag såg jag samma
+                sak överallt: telefonen ringer när alla är upptagna, på lunch eller efter stängning.
+              </p>
+              <p>Varje missat samtal kan vara en kund som ringer någon annan i stället. Därför byggde jag Loopr.</p>
+              <p className={s.signature}>— Samuel</p>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className={s.section} aria-labelledby="fragor">
+          <div className={s.narrow}>
+            <p className={s.eyebrow} data-reveal>Vanliga frågor</p>
+            <h2 id="fragor" className={s.h2} data-reveal>Bra att veta</h2>
+            <div className={s.faq}>
+              {FAQ.map(([q, a]) => (
+                <details key={q} data-reveal>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Avslutning */}
+        <section className={`${s.band} ${s.closing}`} aria-labelledby="avslut">
+          <div className={s.narrow} data-reveal>
+            <h2 id="avslut" className={s.h2}>Hör själv hur det låter.</h2>
+            <p className={s.lead}>Testa demon, ring numret, eller boka 15 minuter med Samuel.</p>
+            <div className={s.actions}>
+              <a className={`${s.btn} ${s.btnPrimary}`} href="#demo">Testa demon</a>
+              <a className={`${s.btn} ${s.btnGhost}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
+              <a className={`${s.btn} ${s.btnGhost}`} href={BOOKING_HREF}>Boka 15 min</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className={s.footer}>
+        <div className={`${s.wrap} ${s.footerGrid}`}>
+          <div>
+            <p><strong>{CONTACT.company}</strong></p>
+            <p>{CONTACT.person} · org.nr {CONTACT.orgNr} · {CONTACT.place}</p>
+            <p>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>
+            </p>
+          </div>
+          <nav aria-label="Sidfot">
+            <Link href="/branscher">Branscher</Link>
+            <Link href="/integritetspolicy">Integritetspolicy</Link>
+            <Link href="/sakerhet">Säkerhet</Link>
+          </nav>
         </div>
-      </section>
-    </SiteShell>
+      </footer>
+      <ThemeSwitch />
+    </div>
   )
 }
 
-// Example of the call email, rebuilt in HTML with invented details only.
+// Samtalsvisualisering i hero: ren CSS, ingen JS. Ljudvågen och bubblorna
+// animeras med keyframes och står still med prefers-reduced-motion.
+function CallVisual() {
+  return (
+    <figure className={s.call} aria-label="Illustration av ett samtal: receptionisten svarar, tar ärendet och ett mejl skickas till kontoret. Exemplet är påhittat.">
+      <div className={s.callCard}>
+        <div className={s.callTop}>
+          <span className={s.liveDot + ' ' + s.liveOn} aria-hidden="true" />
+          <span>Inkommande samtal</span>
+          <span className={s.callTime}>00:42</span>
+        </div>
+        <div className={s.wave} aria-hidden="true">
+          {Array.from({ length: 28 }, (_, i) => <span key={i} style={{ ['--i' as string]: i }} />)}
+        </div>
+        <ul className={s.bubbles} aria-hidden="true">
+          <li className={s.bAi}>Hej och välkommen till Exempelkontoret! Vad gäller ditt ärende?</li>
+          <li className={s.bUser}>Jag vill boka en tid nästa vecka.</li>
+          <li className={s.bAi}>Då antecknar jag det. Någon ringer upp dig i eftermiddag.</li>
+        </ul>
+      </div>
+      <div className={s.toast} aria-hidden="true">
+        <span className={s.toastIcon}>✉</span>
+        <span><strong>Nytt ärende</strong> · Bokning nästa vecka</span>
+      </div>
+    </figure>
+  )
+}
+
 function MailExample() {
   return (
-    <figure className={s.mailFrame} style={{ margin: 0 }}>
-      <div className={s.mail} role="img" aria-label="Exempel på mejlet kontoret får efter ett samtal: ett brådskande ärende från en påhittad kund, med telefonnummer, utlovad återuppringning och en sammanfattning.">
+    <figure className={s.mailFrame}>
+      <div className={s.mail} role="img" aria-label="Exempel på mejlet ni får efter ett samtal: ett brådskande ärende från en påhittad kund, med telefonnummer, utlovad återuppringning och en sammanfattning.">
         <div className={s.mailTop}>
           <span className={s.mailBadge}>Brådskande</span>
           <p className={s.mailMeta}>Nytt samtal till Exempelkontoret AB</p>
@@ -226,15 +319,11 @@ function MailExample() {
         <div className={s.mailBody}>
           <span className={s.mailLabel}>Telefon</span>
           <span className={s.mailPhone}>070-000 00 00</span>
-          <p className={s.mailPromise}>
-            <strong>Utlovad återuppringning</strong>
-            I dag före 16
-          </p>
+          <p className={s.mailPromise}><strong>Utlovad återuppringning</strong> I dag före 16</p>
           <p className={s.mailText}>
             Karin har en läckande kran i köket och vill boka en rörmokare så snart som möjligt. Hon är hemma hela
             eftermiddagen.
           </p>
-          <span className={s.mailBtn}>Öppna samtalet</span>
         </div>
       </div>
       <figcaption className={s.mailCaption}>Så ser mejlet ut. Exemplet är påhittat.</figcaption>

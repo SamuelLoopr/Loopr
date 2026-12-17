@@ -34,6 +34,7 @@ const PROTECTED_PAGES = [
   '/profile',
   '/proposals',
   '/review-automation',
+  '/rostval',
   '/skicka-betalningar',
   '/speed-to-lead',
   '/utbildning',

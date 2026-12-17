@@ -27,6 +27,9 @@ export const RATE_LIMITS: RateLimitGroup[] = [
   { prefix: '/api/public', name: 'public', windowSeconds: 600, max: 60 },
   // Röstdemot på /om-loopr kostar ElevenLabs-krediter per start.
   { prefix: '/api/loopr-demo/voice', name: 'demo', windowSeconds: 600, max: 10 },
+  // "Testa med din egen hemsida". Dygnskvoten ligger i lib/demo-quota.ts;
+  // det här stoppar bara upprepade försök innan Turnstile ens kontrolleras.
+  { prefix: '/api/demo-site', name: 'demo-site', windowSeconds: 600, max: 10 },
 ]
 
 const TIMEOUT_MS = 800
