@@ -5,17 +5,21 @@ import { Fraunces } from 'next/font/google'
 import s from './components/v2/v2.module.css'
 import { BOOKING_HREF, CASE, CONTACT, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SITE_URL } from './components/site/config'
 import { CountUp, RevealObserver } from './components/v2/Reveal'
-import { THEME_SCRIPT, ThemeSwitch } from './components/v2/ThemeSwitch'
 import { DemoSite } from './components/v2/DemoSite'
 
 // Startsidan för tryloopr.se, version 2 (grenen webb-v2).
 //
-// Två varianter i samma kod: A = ljus bas med mörk hero och mörk demosektion,
-// B = helmörk. ?theme=light / ?theme=dark väljer; en växel syns i preview.
+// Ljus bas med mörk hero och mörk demosektion (variant A, vald 17 dec).
+//
+// Demot "Testa med din egen hemsida" visas bara när Turnstile-nyckeln finns
+// (NEXT_PUBLIC_TURNSTILE_SITE_KEY läses vid bygget, så det krävs en ny
+// driftsättning när nyckeln läggs in) eller utanför produktion.
 //
 // Textregler: "digital receptionist", inga kundnamn, inga priser, inga
 // påhittade siffror eller citat. Receptionisten pratar bara svenska och
 // kopplar inte vidare samtal på begäran — lova inget annat.
+
+const DEMO_ON = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) || process.env.VERCEL_ENV !== 'production'
 
 const display = Fraunces({ subsets: ['latin'], weight: ['500'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' })
 
@@ -63,7 +67,7 @@ const DOES_NOT = [
 ] as const
 
 const FAQ = [
-  ['Hur låter den?', `Testa demon ovan med er egen hemsida, eller ring ${SALES_PHONE_DISPLAY}. Den pratar naturlig svenska och säger att den är en digital receptionist. Den drivs av AI.`],
+  ['Hur låter den?', `${DEMO_ON ? 'Testa demon ovan med er egen hemsida, eller ring' : 'Ring'} ${SALES_PHONE_DISPLAY}. Den pratar naturlig svenska och säger att den är en digital receptionist. Den drivs av AI.`],
   ['Vad händer om den inte kan svara på en fråga?', 'Den hittar aldrig på något. Den antecknar frågan och säger att någon ringer tillbaka. Ni får ärendet på mejl direkt.'],
   ['Kan den koppla samtalet till oss?', 'Nej. Receptionisten tar ärendet och ni ringer tillbaka när det passar. Brådskande samtal markeras så att ni ser dem först.'],
   ['Behöver vi byta telefonnummer?', 'Nej. Ni behåller ert nummer och kopplar vidare de samtal ni inte hinner ta, till exempel när ingen svarar eller efter stängning.'],
@@ -74,7 +78,6 @@ const FAQ = [
 export default function HomePage() {
   return (
     <div className={`${s.page} ${display.variable}`}>
-      <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       <RevealObserver />
       <a href="#innehall" className={s.skip}>Hoppa till innehållet</a>
 
@@ -85,7 +88,7 @@ export default function HomePage() {
           </Link>
           <nav className={s.nav} aria-label="Huvudmeny">
             <a href="#sa-fungerar">Så fungerar det</a>
-            <a href="#demo">Demo</a>
+            {DEMO_ON && <a href="#demo">Demo</a>}
             <a href="#fragor">Frågor</a>
           </nav>
           <a className={`${s.btn} ${s.btnSmall}`} href={BOOKING_HREF}>Boka 15 min</a>
@@ -107,8 +110,8 @@ export default function HomePage() {
                 svenska, och ni får ärendet på mejl.
               </p>
               <div className={s.actions}>
-                <a className={`${s.btn} ${s.btnPrimary}`} href="#demo">Testa demon</a>
-                <a className={`${s.btn} ${s.btnGhost}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
+                {DEMO_ON && <a className={`${s.btn} ${s.btnPrimary}`} href="#demo">Testa demon</a>}
+                <a className={`${s.btn} ${DEMO_ON ? s.btnGhost : s.btnPrimary}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
                 <a className={`${s.btn} ${s.btnGhost}`} href={BOOKING_HREF}>Boka 15 min</a>
               </div>
               <p className={s.note}>Ringer du numret pratar du med Looprs egen digitala receptionist.</p>
@@ -169,7 +172,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Demo */}
+        {/* Demo — dold i produktion tills Turnstile-nycklarna finns */}
+        {DEMO_ON && (
         <section id="demo" className={`${s.band} ${s.demo}`} aria-labelledby="demo-title">
           <div className={`${s.wrap} ${s.demoGrid}`}>
             <div>
@@ -185,6 +189,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        )}
 
         {/* Kundcase */}
         <section className={s.section} aria-labelledby="kundcase">
@@ -204,8 +209,8 @@ export default function HomePage() {
                 <dt>av samtalen längre än 30 sekunder blev ett ärende att ringa upp</dt>
               </div>
               <div className={s.figure} data-reveal style={{ ['--d' as string]: '180ms' }}>
-                <dd>100&nbsp;%</dd>
-                <dt>av samtalen besvarade sedan {CASE.everyCallSince}</dt>
+                <dd><CountUp to={CASE.answeredSinceShare} suffix={'\u00a0%'} /></dd>
+                <dt>av samtalen besvarade sedan {CASE.answeredSince} ({CASE.answeredSinceCount} av {CASE.answeredSinceTotal})</dt>
               </div>
             </dl>
           </div>
@@ -247,10 +252,10 @@ export default function HomePage() {
         <section className={`${s.band} ${s.closing}`} aria-labelledby="avslut">
           <div className={s.narrow} data-reveal>
             <h2 id="avslut" className={s.h2}>Hör själv hur det låter.</h2>
-            <p className={s.lead}>Testa demon, ring numret, eller boka 15 minuter med Samuel.</p>
+            <p className={s.lead}>{DEMO_ON ? 'Testa demon, ring numret, eller boka 15 minuter med Samuel.' : 'Ring numret och prata med receptionisten, eller boka 15 minuter med Samuel.'}</p>
             <div className={s.actions}>
-              <a className={`${s.btn} ${s.btnPrimary}`} href="#demo">Testa demon</a>
-              <a className={`${s.btn} ${s.btnGhost}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
+              {DEMO_ON && <a className={`${s.btn} ${s.btnPrimary}`} href="#demo">Testa demon</a>}
+              <a className={`${s.btn} ${DEMO_ON ? s.btnGhost : s.btnPrimary}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
               <a className={`${s.btn} ${s.btnGhost}`} href={BOOKING_HREF}>Boka 15 min</a>
             </div>
           </div>
@@ -273,7 +278,6 @@ export default function HomePage() {
           </nav>
         </div>
       </footer>
-      <ThemeSwitch />
     </div>
   )
 }

@@ -24,7 +24,11 @@ export const CONTACT = {
 export const CASE = {
   answeredInNovember: 126,
   caseShareOver30s: 98, // 84 av 86 samtal över 30 s blev callback/meeting/quote
-  everyCallSince: '17 november',
+  // Besvarade samtal sedan 17 nov, enligt Samuel 17 dec: 132 av 137.
+  answeredSince: '17 november',
+  answeredSinceCount: 132,
+  answeredSinceTotal: 137,
+  answeredSinceShare: 96,
 }
 
 export const SITE_URL = 'https://www.tryloopr.se'
