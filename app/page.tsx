@@ -3,7 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Fraunces } from 'next/font/google'
 import s from './components/v2/v2.module.css'
-import { BOOKING_HREF, CASE, CONTACT, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SITE_URL } from './components/site/config'
+import { CASE, CONTACT, HERO_AUDIO_SRC, PLANS, PRICE_INCLUDED, PRICE_TERMS, QUOTES, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SITE_URL } from './components/site/config'
+import DemoRequestForm from './components/v2/DemoRequestForm'
 import { CountUp, RevealObserver } from './components/v2/Reveal'
 import { DemoSite } from './components/v2/DemoSite'
 
@@ -25,7 +26,7 @@ const display = Fraunces({ subsets: ['latin'], weight: ['500'], style: ['normal'
 
 const TITLE = 'Loopr – digital receptionist som svarar när ni inte hinner'
 const DESCRIPTION =
-  'Loopr svarar i telefon åt ert företag på naturlig svenska, tar ärendet och mejlar er direkt. Testa med er egen hemsida eller ring och hör själv.'
+  'Digital receptionist som svarar på missade samtal åt ert företag, på naturlig svenska. Ni får ärendet på mejl direkt. Få en gratis demo med ett eget nummer.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 }
 
 const STEPS = [
-  ['Ni kopplar vidare', 'Samtal ni inte hinner ta går till receptionisten, till exempel när ingen svarar eller efter stängning. Ni behåller ert nummer.'],
+  ['Ni vidarekopplar ert nummer', 'Ni ställer in i er telefon eller växel att samtal ni inte hinner ta går vidare till Loopr, till exempel efter fem signaler eller efter stängning. Ni behåller ert nummer.'],
   ['Den svarar direkt', 'En lugn röst på naturlig svenska hälsar med ert företagsnamn och säger att den är en digital receptionist.'],
   ['Den tar ärendet', 'Vem ringer, vad gäller det och när passar det att bli uppringd. Den hittar aldrig på svar.'],
   ['Ni får ett mejl', 'Direkt efter samtalet: namn, nummer och ärende. Brådskande samtal syns först.'],
@@ -54,30 +55,55 @@ const STEPS = [
 const DOES = [
   ['Svarar dygnet runt', 'Kvällar, helger och lunch. Tar flera samtal samtidigt, så ingen får upptaget.'],
   ['Antecknar ärendet', 'Namn, nummer, vad det gäller och när kunden vill bli uppringd.'],
-  ['Svarar på enkla frågor', 'Öppettider, adress och vad ni gör, utifrån det ni har bestämt.'],
+  ['Svarar på enkla frågor', 'Öppettider, adress och vad ni gör. Bara det ni har gett oss, aldrig något den hittar på.'],
   ['Markerar det som brådskar', 'Det som inte kan vänta hamnar överst i mejlet och i översikten.'],
   ['Mejlar er direkt', 'Ett tydligt mejl efter varje samtal, och alla samtal i en översikt.'],
   ['Raderar utskrifter efter 30 dagar', 'GDPR-anpassat, med personuppgiftsbiträdesavtal.'],
 ] as const
 
 const DOES_NOT = [
-  'Kopplar inte vidare samtal på begäran. Den tar ärendet och ni ringer tillbaka.',
+  'Kopplar inte samtalet tillbaka till er under samtalet. Den tar ärendet och ni ringer upp.',
   'Pratar bara svenska.',
   'Hittar aldrig på priser, tider eller löften.',
 ] as const
 
 const FAQ = [
-  ['Hur låter den?', `${DEMO_ON ? 'Testa demon ovan med er egen hemsida, eller ring' : 'Ring'} ${SALES_PHONE_DISPLAY}. Den pratar naturlig svenska och säger att den är en digital receptionist. Den drivs av AI.`],
+  ['Hur låter den?', `Ring ${SALES_PHONE_DISPLAY}, eller be om en gratis demo med ett eget nummer som svarar som ert företag. Den pratar naturlig svenska och säger att den är en digital receptionist. Den drivs av AI.`],
   ['Vad händer om den inte kan svara på en fråga?', 'Den hittar aldrig på något. Den antecknar frågan och säger att någon ringer tillbaka. Ni får ärendet på mejl direkt.'],
-  ['Kan den koppla samtalet till oss?', 'Nej. Receptionisten tar ärendet och ni ringer tillbaka när det passar. Brådskande samtal markeras så att ni ser dem först.'],
-  ['Behöver vi byta telefonnummer?', 'Nej. Ni behåller ert nummer och kopplar vidare de samtal ni inte hinner ta, till exempel när ingen svarar eller efter stängning.'],
+  ['Kan den koppla samtalet till oss?', 'Nej. Det är ni som vidarekopplar samtal till receptionisten, inte tvärtom. Den tar ärendet och ni ringer upp när det passar. Brådskande samtal markeras så att ni ser dem först.'],
+  ['Behöver vi byta telefonnummer?', 'Nej. Ni behåller ert nummer och ställer in vidarekoppling i er mobil eller växel: vid ingen svar, vid upptaget eller efter stängning. Vi hjälper er med inställningen.'],
   ['Är det säkert och GDPR-anpassat?', 'Ja. Vi skriver ett personuppgiftsbiträdesavtal med er och utskrifter raderas efter 30 dagar. På sidan Säkerhet ser du vilka leverantörer vi använder och var data behandlas.'],
-  ['Hur kommer vi igång?', 'Vi pratar i 15 minuter om hur ni vill att samtalen ska tas emot. Sedan bygger vi er receptionist, ni provar den, och den är igång inom en vecka.'],
+  ['Hur kommer vi igång?', 'Fyll i formuläret så bygger vi en gratis demo med ett eget nummer som svarar som ert företag. Ni ringer och hör hur det låter. Vill ni fortsätta är den igång inom en vecka.'],
 ] as const
+
+// Strukturerad data: organisationen och vanliga frågor (samma text som på sidan).
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      name: 'Loopr',
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      description: DESCRIPTION,
+      telephone: SALES_PHONE_TEL,
+      email: CONTACT.email,
+      areaServed: { '@type': 'Country', name: 'Sverige' },
+      address: { '@type': 'PostalAddress', addressLocality: CONTACT.place, addressCountry: 'SE' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ],
+}
+
+const kr = (n: number) => n.toLocaleString('sv-SE')
 
 export default function HomePage() {
   return (
     <div className={`${s.page} ${display.variable}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <RevealObserver />
       <a href="#innehall" className={s.skip}>Hoppa till innehållet</a>
 
@@ -91,7 +117,7 @@ export default function HomePage() {
             {DEMO_ON && <a href="#demo">Demo</a>}
             <a href="#fragor">Frågor</a>
           </nav>
-          <a className={`${s.btn} ${s.btnSmall}`} href={BOOKING_HREF}>Boka 15 min</a>
+          <a className={`${s.btn} ${s.btnSmall}`} href="#gratis-demo">Få en gratis demo</a>
         </div>
       </header>
 
@@ -110,11 +136,16 @@ export default function HomePage() {
                 svenska, och ni får ärendet på mejl.
               </p>
               <div className={s.actions}>
-                {DEMO_ON && <a className={`${s.btn} ${s.btnPrimary}`} href="#demo">Testa demon</a>}
-                <a className={`${s.btn} ${DEMO_ON ? s.btnGhost : s.btnPrimary}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
-                <a className={`${s.btn} ${s.btnGhost}`} href={BOOKING_HREF}>Boka 15 min</a>
+                <a className={`${s.btn} ${s.btnPrimary}`} href="#gratis-demo">Få en gratis demo med eget nummer</a>
+                <a className={`${s.btn} ${s.btnGhost}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
               </div>
               <p className={s.note}>Ringer du numret pratar du med Looprs egen digitala receptionist.</p>
+              {HERO_AUDIO_SRC && (
+                <figure className={s.heroAudio}>
+                  <figcaption>Lyssna, 30 sekunder</figcaption>
+                  <audio controls preload="none" src={HERO_AUDIO_SRC} />
+                </figure>
+              )}
             </div>
             <CallVisual />
           </div>
@@ -195,24 +226,78 @@ export default function HomePage() {
         <section className={s.section} aria-labelledby="kundcase">
           <div className={s.wrap}>
             <p className={s.eyebrow} data-reveal>Kundcase</p>
-            <h2 id="kundcase" className={s.h2} data-reveal>Ett serviceföretag i Göteborg</h2>
+            <h2 id="kundcase" className={s.h2} data-reveal>Ett serviceföretag{CASE.place ? ` i ${CASE.place}` : ''}</h2>
             <p className={s.lead} data-reveal>
               Receptionisten svarar när ingen på kontoret hinner. Siffrorna kommer direkt från samtalen.
             </p>
             <dl className={s.figures}>
               <div className={s.figure} data-reveal>
                 <dd><CountUp to={CASE.answeredInNovember} /></dd>
-                <dt>samtal besvarade i november</dt>
+                <dt>samtal besvarade i november, av {CASE.answeredInNovemberTotal} inkomna</dt>
               </div>
               <div className={s.figure} data-reveal style={{ ['--d' as string]: '90ms' }}>
                 <dd><CountUp to={CASE.caseShareOver30s} suffix={'\u00a0%'} /></dd>
-                <dt>av samtalen längre än 30 sekunder blev ett ärende att ringa upp</dt>
+                <dt>av samtalen längre än 30 sekunder i november blev ett ärende att ringa upp ({CASE.caseOver30sCount} av {CASE.caseOver30sTotal}).</dt>
               </div>
               <div className={s.figure} data-reveal style={{ ['--d' as string]: '180ms' }}>
                 <dd><CountUp to={CASE.answeredSinceShare} suffix={'\u00a0%'} /></dd>
-                <dt>av samtalen besvarade sedan {CASE.answeredSince} ({CASE.answeredSinceCount} av {CASE.answeredSinceTotal})</dt>
+                <dt>av samtalen besvarade {CASE.answeredSince}–{CASE.answeredUntil} ({CASE.answeredSinceCount} av {CASE.answeredSinceTotal})</dt>
               </div>
             </dl>
+            {QUOTES.length > 0 && (
+              <div className={s.quotes}>
+                {QUOTES.map(q => (
+                  <blockquote key={q.text} data-reveal>
+                    <p>”{q.text}”</p>
+                    <footer>{q.who}</footer>
+                  </blockquote>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Gratis demo med eget nummer */}
+        <section id="gratis-demo" className={`${s.band} ${s.demoRequest}`} aria-labelledby="gratis-demo-title">
+          <div className={s.narrow}>
+            <p className={s.eyebrow}>Gratis demo</p>
+            <h2 id="gratis-demo-title" className={s.h2}>Få ett eget demonummer som svarar som ert företag.</h2>
+            <p className={s.lead}>
+              Vi bygger en demo med ert företagsnamn och ett eget telefonnummer. Ni ringer och hör hur det låter för
+              era kunder. Det kostar ingenting och ni binder er inte till något.
+            </p>
+            <DemoRequestForm />
+          </div>
+        </section>
+
+        {/* Priser */}
+        <section id="priser" className={s.section} aria-labelledby="pris">
+          <div className={s.wrap}>
+            <p className={s.eyebrow}>Priser</p>
+            <h2 id="pris" className={s.h2}>Från {kr(PLANS[0].price)} kr/mån.</h2>
+            <p className={s.lead}>Alla priser exklusive moms. Ett samtal är i snitt ca 1 minut.</p>
+            <ul className={s.plans}>
+              {PLANS.map(p => (
+                <li key={p.name} className={`${s.plan} ${p.popular ? s.planPopular : ''}`}>
+                  {p.popular && <span className={s.planBadge}>Mest valt</span>}
+                  <h3>{p.name}</h3>
+                  <p className={s.planPrice}><strong>{kr(p.price)}</strong> kr/mån</p>
+                  <p>{p.minutes} min ingår</p>
+                  <p className={s.planExtra}>{p.extra}</p>
+                </li>
+              ))}
+            </ul>
+            <p className={s.planTerms}>
+              Startavgift {kr(PRICE_TERMS.setupFee)} kr. Bindningstid {PRICE_TERMS.bindingMonths} månader.
+              {' '}{PRICE_TERMS.changesIncluded} ändringar per månad ingår, därefter {PRICE_TERMS.extraChangeFee} kr per ändring.
+            </p>
+            <h3 className={s.planIncludedTitle}>Ingår i alla</h3>
+            <ul className={s.planIncluded}>
+              {PRICE_INCLUDED.map(x => <li key={x}>{x}</li>)}
+            </ul>
+            <div className={s.actions}>
+              <a className={`${s.btn} ${s.btnPrimary}`} href="#gratis-demo">Få en gratis demo med eget nummer</a>
+            </div>
           </div>
         </section>
 
@@ -252,11 +337,10 @@ export default function HomePage() {
         <section className={`${s.band} ${s.closing}`} aria-labelledby="avslut">
           <div className={s.narrow} data-reveal>
             <h2 id="avslut" className={s.h2}>Hör själv hur det låter.</h2>
-            <p className={s.lead}>{DEMO_ON ? 'Testa demon, ring numret, eller boka 15 minuter med Samuel.' : 'Ring numret och prata med receptionisten, eller boka 15 minuter med Samuel.'}</p>
+            <p className={s.lead}>Få en gratis demo med ett eget nummer, eller ring och prata med Looprs receptionist direkt.</p>
             <div className={s.actions}>
-              {DEMO_ON && <a className={`${s.btn} ${s.btnPrimary}`} href="#demo">Testa demon</a>}
-              <a className={`${s.btn} ${DEMO_ON ? s.btnGhost : s.btnPrimary}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
-              <a className={`${s.btn} ${s.btnGhost}`} href={BOOKING_HREF}>Boka 15 min</a>
+              <a className={`${s.btn} ${s.btnPrimary}`} href="#gratis-demo">Få en gratis demo med eget nummer</a>
+              <a className={`${s.btn} ${s.btnGhost}`} href={`tel:${SALES_PHONE_TEL}`}>Ring {SALES_PHONE_DISPLAY}</a>
             </div>
           </div>
         </section>
@@ -266,7 +350,7 @@ export default function HomePage() {
         <div className={`${s.wrap} ${s.footerGrid}`}>
           <div>
             <p><strong>{CONTACT.company}</strong></p>
-            <p>{CONTACT.person} · org.nr {CONTACT.orgNr} · {CONTACT.place}</p>
+            <p>{CONTACT.person} · {CONTACT.place}</p>
             <p>
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>
             </p>

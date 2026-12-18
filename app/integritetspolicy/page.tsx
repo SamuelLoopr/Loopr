@@ -48,10 +48,10 @@ export default function PrivacyPage() {
 
         <h2>2. När du kontaktar Loopr</h2>
         <p>
-          När du ringer vår säljlinje, mejlar oss eller bokar ett möte är Loopr personuppgiftsansvarigt.
+          När du ringer vår säljlinje, mejlar oss, bokar ett möte eller ber om en demo via formuläret på webbplatsen är Loopr personuppgiftsansvarigt.
         </p>
         <ul>
-          <li><strong>Vilka uppgifter:</strong> namn, företag, telefonnummer, mejladress och vad vi pratat om.</li>
+          <li><strong>Vilka uppgifter:</strong> namn, företag, bransch, telefonnummer, mejladress och vad vi pratat om.</li>
           <li><strong>Varför:</strong> för att svara dig, boka möten och skicka information du bett om. Rättslig grund är berättigat intresse, eller avtal om du blir kund.</li>
           <li><strong>Hur länge:</strong> utskrifter av samtal raderas efter 30 dagar. Kontaktuppgifter sparas så länge vi har kontakt, och raderas om du ber om det.</li>
           <li>Vi säljer aldrig uppgifter och ringer aldrig upp någon som inte har bett om det.</li>

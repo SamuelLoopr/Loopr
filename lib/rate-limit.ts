@@ -30,6 +30,7 @@ export const RATE_LIMITS: RateLimitGroup[] = [
   // "Testa med din egen hemsida". Dygnskvoten ligger i lib/demo-quota.ts;
   // det här stoppar bara upprepade försök innan Turnstile ens kontrolleras.
   { prefix: '/api/demo-site', name: 'demo-site', windowSeconds: 600, max: 10 },
+  { prefix: '/api/demo-request', name: 'demo-request', windowSeconds: 3600, max: 5 },
 ]
 
 const TIMEOUT_MS = 800

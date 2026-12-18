@@ -4,5 +4,14 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/api/admin/rostprov/[id]': ['./private/rostprov/*.mp3'],
   },
+  // Äldre sidor med tidigare erbjudande (recensioner, AI-byrå, gamla priser)
+  // skickas permanent (301) till startsidan.
+  async redirects() {
+    return ['/om-loopr', '/varfor-loopr', '/om-grundaren', '/byra', '/uppgradera'].map(source => ({
+      source,
+      destination: '/',
+      statusCode: 301,
+    }))
+  },
 }
 module.exports = nextConfig

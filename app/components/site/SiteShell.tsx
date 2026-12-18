@@ -52,7 +52,7 @@ function SiteFooter() {
       <div className={`${s.wrap} ${s.footerGrid}`}>
         <div>
           <p><strong style={{ color: 'var(--ink)' }}>{CONTACT.company}</strong></p>
-          <p>{CONTACT.person} · org.nr {CONTACT.orgNr} · {CONTACT.place}</p>
+          <p>{CONTACT.person} · {CONTACT.place}</p>
           <p>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> ·{' '}
             <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>

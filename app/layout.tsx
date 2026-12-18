@@ -3,8 +3,8 @@ import './globals.css'
 import SiteBackground from './components/SiteBackground'
 
 export const metadata: Metadata = {
-  title: 'Loopr — AI-receptionist & Recensionsautomation',
-  description: 'Plattform för AI-receptionister och recensionsautomation för lokala servicebolag i Sverige.',
+  title: 'Loopr – digital receptionist för små företag',
+  description: 'Digital receptionist som svarar på missade samtal åt små företag i Sverige.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
