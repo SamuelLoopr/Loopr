@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { classifySalesCall, type SalesInsight } from '@/lib/sales-insights'
 import { callerSpoke, parseTranscript } from '@/lib/call-transcript'
+import { withoutRolePlay } from '@/lib/sales-roleplay'
 import { isEmailConfigured, sendEmail } from '@/lib/email'
 import { sendOpsAlert } from '@/lib/ops-alert'
 import { LEAD_STATUS } from '@/lib/lead-status'
@@ -111,7 +112,8 @@ export async function processSalesCall(supabase: SupabaseClient, agentId: string
     row = (existing as SalesRow | null) ?? null
     if (!row) return
   } else {
-    const turns = parseTranscript(call.transcript)
+    // Testdemons rollspel tas bort före analysen: uppgifterna där är påhittade.
+    const turns = withoutRolePlay(parseTranscript(call.transcript))
     const insight = callerSpoke(turns) ? await classifySalesCall(turns) : SILENT
     if (!insight) {
       // Analysen misslyckades: släpp bokningen så nästa sidladdning gör om den.
