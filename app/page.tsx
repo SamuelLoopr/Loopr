@@ -5,6 +5,7 @@ import { Fraunces } from 'next/font/google'
 import s from './components/v2/v2.module.css'
 import { CASE, CONTACT, HERO_AUDIO_SRC, PLANS, PRICE_INCLUDED, PRICE_TERMS, QUOTES, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SITE_URL } from './components/site/config'
 import DemoRequestForm from './components/v2/DemoRequestForm'
+import HeroVideo from './components/v2/HeroVideo'
 import { CountUp, RevealObserver } from './components/v2/Reveal'
 import { DemoSite } from './components/v2/DemoSite'
 
@@ -160,6 +161,15 @@ export default function HomePage() {
             <li>Igång inom en vecka</li>
           </ul>
         </div>
+
+        {/* Film: ett påhittat samtal från början till slut */}
+        <section className={`${s.section} ${s.videoSection}`} aria-labelledby="se-hur">
+          <div className={s.wrap}>
+            <p className={s.eyebrow}>Film, 18 sekunder</p>
+            <h2 id="se-hur" className={s.h2}>Se hur det fungerar.</h2>
+            <HeroVideo />
+          </div>
+        </section>
 
         {/* Så fungerar det */}
         <section className={s.section} aria-labelledby="sa-fungerar">

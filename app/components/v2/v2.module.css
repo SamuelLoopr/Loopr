@@ -306,3 +306,11 @@
 .planTerms { margin: 24px 0 0; color: var(--muted); }
 .planIncludedTitle { margin: 28px 0 10px; font-size: 18px; }
 .planIncluded { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* Hero-video */
+.heroVideo { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); aspect-ratio: 16 / 9; background: var(--paper); }
+.heroVideo img, .heroVideo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 959px) { .heroVideo { aspect-ratio: 4 / 5; max-width: 520px; margin: 0 auto; width: 100%; } }
+.heroVideoSound { position: absolute; right: 12px; bottom: 12px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(14,12,20,.7); color: #f4f1fa; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); }
+
+.videoSection .heroVideo { margin-top: 28px; }
