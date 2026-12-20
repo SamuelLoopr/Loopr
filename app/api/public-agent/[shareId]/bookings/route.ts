@@ -3,6 +3,7 @@ import { createSupabaseServiceClient } from '@/lib/supabase-server'
 import { isMissingTable } from '@/lib/db-errors'
 import { parseBookingCreate, parseInstantParam } from '@/lib/booking-rules'
 import { BOOKING_COLS, toPublicBooking, type BookingRow } from '@/lib/public-bookings'
+import { isDevDemo } from '@/lib/dev-demo'
 import {
   MAX_BODY_BYTES, badRequest, callRefsFor, isCheckViolation, notEnabled, notFound, reply, resolveBookingAgent,
 } from '@/lib/bookings-server'
@@ -36,6 +37,7 @@ const MAX_UPCOMING = 1000
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ shareId: string }> }) {
   const { shareId } = await params
+  if (isDevDemo(shareId)) return reply({ bookings: [], editable: false })
   const supabase = createSupabaseServiceClient()
 
   const agent = await resolveBookingAgent(supabase, shareId)

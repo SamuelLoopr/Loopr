@@ -31,6 +31,7 @@ const PROTECTED_PAGES = [
   '/lead-finder',
   '/marknadsfor',
   '/master-demo',
+  '/nummer',
   '/profile',
   '/proposals',
   '/review-automation',

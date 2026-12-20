@@ -6,8 +6,8 @@ import { CONTACT_REQUEST_LABEL, type PublicCall } from '@/lib/public-calls'
 import type { ClientStatus } from '@/lib/client-status'
 import {
   GROUPS, QUICK_ACTIONS, applyFilters, filtersActive, formatDuration, fullWhen, groupOf, offHours,
-  plural, relativeWhen, searchHit, sortForGroup,
-  type Filters, type GroupKey, type StatusFilter, type TimeFilter,
+  CASE_TYPE_LABEL, NO_FILTERS, plural, relativeWhen, searchHit, sortForGroup,
+  type CaseType, type Filters, type GroupKey, type StatusFilter, type TimeFilter, type TypeFilter,
 } from './logic'
 import { CallNumbers, EmptyState, OffHoursBadge, PriorityBadges, PromisedCallback, Skeleton, SmsLine, StatusBadge, cx, promiseOverdue } from './ui'
 import s from './bos.module.css'
@@ -95,11 +95,24 @@ export function Toolbar({
         ))}
       </select>
 
+      <label htmlFor="bos-typ" className={s.srOnly}>Ärendetyp</label>
+      <select
+        id="bos-typ"
+        className={s.select}
+        value={filters.type}
+        onChange={e => onChange({ ...filters, type: e.target.value as TypeFilter })}
+      >
+        <option value="alla">Alla ärendetyper</option>
+        {(Object.keys(CASE_TYPE_LABEL) as CaseType[]).map(t => (
+          <option key={t} value={t}>{CASE_TYPE_LABEL[t]}</option>
+        ))}
+      </select>
+
       <p className={s.resultInfo} aria-live="polite">
         {filtersActive(filters) ? (
           <>
             Visar {shown} av {plural(total, 'ärende', 'ärenden')}
-            <button type="button" className={s.linkButton} onClick={() => onChange({ query: '', time: 'alla', status: 'alla' })}>
+            <button type="button" className={s.linkButton} onClick={() => onChange(NO_FILTERS)}>
               Rensa filter
             </button>
           </>

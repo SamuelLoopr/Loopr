@@ -1926,3 +1926,71 @@ mark.hit {
     display: flex;
   }
 }
+
+/* ── Idag: startvyn, mobil först ─────────────────────────────────────────── */
+
+.today { max-width: 760px; margin: 0 auto; }
+
+.todayStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.todayStat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-1);
+}
+.todayStat dt { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.todayStat dd { margin: 4px 0 0; font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.todayStatUrgent { border-color: #f4c7c3; background: var(--danger-soft); }
+.todayStatUrgent dd { color: var(--danger); }
+
+.todayHeading { font-size: 18px; font-weight: 700; margin: 0 0 10px; }
+
+.todayList { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.todayItem {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-1);
+  transition: background-color 0.6s;
+}
+.todayItemUrgent { border-left-color: var(--danger); }
+.todayFlash { background: var(--accent-soft); }
+
+.todayItemHead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.todayName { font-size: 17px; font-weight: 700; }
+.todayNameMissing { font-style: italic; color: var(--ink-3); font-weight: 600; }
+.todayTime { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+.todayMeta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.todaySummary { margin: 8px 0 12px; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+
+.todayActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.todayActions .btn { min-height: 44px; }
+.todayCall { font-size: 16px; font-variant-numeric: tabular-nums; }
+.todayNoNumber { color: var(--danger); font-weight: 600; font-size: 14px; }
+.todayOpen {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 2px;
+  min-height: 44px; padding: 0 4px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--accent-ink); font: inherit; font-weight: 600; font-size: 14px;
+}
+.todayOpen:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .todayStat { padding: 10px 12px; }
+  .todayStat dt { font-size: 12px; }
+  .todayStat dd { font-size: 26px; }
+  .todayCall { flex: 1 1 100%; justify-content: center; }
+  .todayActions .btnSecondary { flex: 1 1 0; justify-content: center; }
+  .todayOpen { margin-left: 0; flex: 1 1 100%; justify-content: center; }
+}
+.navLink { white-space: nowrap; }

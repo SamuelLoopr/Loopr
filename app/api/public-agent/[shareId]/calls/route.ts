@@ -8,6 +8,7 @@ import { mentionsHealth } from '@/lib/call-insights'
 import { CALLBACK_PLACEHOLDER } from '@/lib/callback-time'
 import { callbackRuleFor } from '@/lib/callback-rule'
 import { BOOKING_COLS, toPublicBooking, type BookingRow, type PublicBooking } from '@/lib/public-bookings'
+import { isDevDemo, loadDevDemo } from '@/lib/dev-demo'
 
 // Backs the calls section of the public BOS page (app/master/[shareId]): the
 // client's own view of the calls their AI receptionist has taken, with no
@@ -78,6 +79,7 @@ type CallRowWithId = CallRow & { id: string }
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ shareId: string }> }) {
   const { shareId } = await params
+  if (isDevDemo(shareId)) { const d = await loadDevDemo(); if (d) return NextResponse.json(d.demoCalls(), { headers: NO_STORE }) }
   const supabase = createSupabaseServiceClient()
 
   const agent = await resolveShareAgent(supabase, shareId)

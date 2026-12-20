@@ -152,16 +152,35 @@ export function formatPhone(raw: string): string {
 export type TimeFilter = 'alla' | 'idag' | 'vecka'
 export type StatusFilter = 'alla' | GroupKey
 
+// Ärendetyp: vad kunden ville. Brådskande går före allt annat, sedan det
+// kunden bad om i samtalet (lib/public-calls.ts), och resten är "Övrigt".
+export type CaseType = 'bradskande' | 'callback' | 'meeting' | 'quote' | 'ovrigt'
+export type TypeFilter = 'alla' | CaseType
+
+export const CASE_TYPE_LABEL: Record<CaseType, string> = {
+  bradskande: 'Brådskande',
+  callback: 'Återkoppling',
+  meeting: 'Möte',
+  quote: 'Offert',
+  ovrigt: 'Övrigt',
+}
+
+export function caseType(call: PublicCall): CaseType {
+  if (call.urgent) return 'bradskande'
+  return call.contactRequest ?? 'ovrigt'
+}
+
 export interface Filters {
   query: string
   time: TimeFilter
   status: StatusFilter
+  type: TypeFilter
 }
 
-export const NO_FILTERS: Filters = { query: '', time: 'alla', status: 'alla' }
+export const NO_FILTERS: Filters = { query: '', time: 'alla', status: 'alla', type: 'alla' }
 
 export function filtersActive(f: Filters): boolean {
-  return f.query.trim() !== '' || f.time !== 'alla' || f.status !== 'alla'
+  return f.query.trim() !== '' || f.time !== 'alla' || f.status !== 'alla' || f.type !== 'alla'
 }
 
 /**
@@ -208,6 +227,7 @@ export function applyFilters(calls: PublicCall[], f: Filters, now: Date = new Da
   return calls.filter(c =>
     inTimeFilter(c, f.time, now)
     && (f.status === 'alla' || groupOf(c.status) === f.status)
+    && (f.type === 'alla' || caseType(c) === f.type)
     && searchHit(c, f.query) !== null,
   )
 }
@@ -233,4 +253,28 @@ export function newSince(calls: PublicCall[], baseline: string | null): PublicCa
 
 export function plural(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`
+}
+
+// ── Idag ──────────────────────────────────────────────────────────────────────
+
+/**
+ * "Att ringa upp": allt som fortfarande är nytt, alltså inte markerat som
+ * uppringt eller klart. Brådskande först, sedan äldst först, så att den som
+ * väntat längst inte hamnar längst ner.
+ */
+export function callbackQueue(calls: PublicCall[]): PublicCall[] {
+  return calls
+    .filter(c => c.status === 'ny')
+    .sort((a, b) =>
+      Number(Boolean(b.urgent)) - Number(Boolean(a.urgent))
+      || new Date(a.startedAt).getTime() - new Date(b.startedAt).getTime())
+}
+
+export function todayStats(calls: PublicCall[], now: Date = new Date()): { today: number; toCall: number; urgent: number } {
+  const queue = callbackQueue(calls)
+  return {
+    today: calls.filter(c => inTimeFilter(c, 'idag', now)).length,
+    toCall: queue.length,
+    urgent: queue.filter(c => c.urgent).length,
+  }
 }

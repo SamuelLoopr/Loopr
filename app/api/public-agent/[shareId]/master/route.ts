@@ -3,6 +3,7 @@ import { createSupabaseServiceClient } from '@/lib/supabase-server'
 import { resolveShareAgent, sectionOn } from '@/lib/share-agent'
 import { isMissingColumn } from '@/lib/db-errors'
 import { resolutionOf, type ResolutionRow } from '@/lib/resolution-rate'
+import { isDevDemo, loadDevDemo } from '@/lib/dev-demo'
 
 // Backs the public page (app/master/[shareId]), which has two modes:
 //
@@ -68,6 +69,7 @@ async function followUpLast30Days(
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ shareId: string }> }) {
   const { shareId } = await params
+  if (isDevDemo(shareId)) { const d = await loadDevDemo(); if (d) return NextResponse.json(d.demoMaster) }
   // Runs for callers with no session, so it uses the service client — see
   // lib/supabase-server.ts.
   const supabase = createSupabaseServiceClient()

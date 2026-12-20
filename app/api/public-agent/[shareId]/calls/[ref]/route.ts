@@ -3,6 +3,7 @@ import { createSupabaseServiceClient } from '@/lib/supabase-server'
 import { isMissingColumn } from '@/lib/db-errors'
 import { resolveShareAgent, sectionOn } from '@/lib/share-agent'
 import { CLIENT_NOTE_MAX, clientStatusOf, isClientStatus } from '@/lib/client-status'
+import { isDevDemo, loadDevDemo } from '@/lib/dev-demo'
 
 // Lets the client work their own calls on the public BOS page (/master/[shareId]):
 // set the follow-up status and keep a note. There is no login — the share id is
@@ -74,6 +75,11 @@ export async function PATCH(
     patch.client_note = trimmed || null
   }
   patch.client_updated_at = new Date().toISOString()
+  if (isDevDemo(shareId)) {
+    const d = await loadDevDemo()
+    const saved = d?.demoUpdate(ref, { ...('status' in body ? { status: status as never } : {}), ...('note' in body ? { note: patch.client_note } : {}) })
+    return saved ? reply(saved) : notFound()
+  }
 
   // ── The link ────────────────────────────────────────────────────────────
   const supabase = createSupabaseServiceClient()

@@ -10,6 +10,7 @@ import { toStockholm } from '@/lib/stockholm-time'
 import AccountView, { type AccountData } from './bos/AccountView'
 import CalendarView from './bos/CalendarView'
 import CasePanel from './bos/CasePanel'
+import TodayView from './bos/TodayView'
 import { Board, BoardSkeleton, ProcessingNotice, Toolbar } from './bos/CasesView'
 import {
   NO_FILTERS, applyFilters, groupLabel, groupOf, newSince, relativeWhen, weekStats,
@@ -38,10 +39,11 @@ export interface ClientPageData {
 
 export type CallsState = 'loading' | 'ready' | 'error'
 
-type View = 'arenden' | 'kalender' | 'konto'
+type View = 'idag' | 'arenden' | 'kalender' | 'konto'
 
 const VIEWS: { key: View; label: string }[] = [
-  { key: 'arenden', label: 'Ärenden' },
+  { key: 'idag', label: 'Idag' },
+  { key: 'arenden', label: 'Alla ärenden' },
   { key: 'kalender', label: 'Kalender' },
   { key: 'konto', label: 'Ert konto' },
 ]
@@ -67,7 +69,8 @@ function readHash(): { view: View; ref: string | null } {
   if (ref) return { view: 'arenden', ref }
   if (hash === 'kalender') return { view: 'kalender', ref: null }
   if (hash === 'konto') return { view: 'konto', ref: null }
-  return { view: 'arenden', ref: null }
+  if (hash === 'arenden') return { view: 'arenden', ref: null }
+  return { view: 'idag', ref: null }
 }
 
 function setHash(hash: string) {
@@ -165,7 +168,7 @@ export default function ClientView({
   useEffect(() => {
     const onHash = () => {
       const h = readHash()
-      setView(data.calls ? h.view : (h.view === 'arenden' ? 'kalender' : h.view))
+      setView(data.calls ? h.view : (h.view === 'arenden' || h.view === 'idag' ? 'kalender' : h.view))
       if (h.ref) setSelectedRef(h.ref)
     }
     window.addEventListener('hashchange', onHash)
@@ -251,17 +254,17 @@ export default function ClientView({
   const closeCase = useCallback(() => {
     const ref = selectedRef
     setSelectedRef(null)
-    setHash('arenden')
+    setHash(view)
     // Tillbaka till kortet man kom från.
     setTimeout(() => {
       const back = openedFrom.current
       if (back && document.contains(back)) back.focus()
       else if (ref) (document.querySelector(`#samtal-${ref} button`) as HTMLElement | null)?.focus()
     }, 0)
-  }, [selectedRef])
+  }, [selectedRef, view])
 
   useEffect(() => {
-    if (!selectedRef || view !== 'arenden') return
+    if (!selectedRef || (view !== 'arenden' && view !== 'idag')) return
     function onKey(e: KeyboardEvent) {
       if (e.key !== 'Escape') return
       const t = e.target as HTMLElement | null
@@ -275,6 +278,7 @@ export default function ClientView({
   function go(next: View) {
     setView(next)
     setHash(next === 'arenden' && selectedRef ? `samtal-${selectedRef}` : next)
+    if (next !== 'arenden') setSelectedRef(null)
     window.scrollTo({ top: 0 })
   }
 
@@ -313,6 +317,31 @@ export default function ClientView({
   const editable = calls?.editable ?? false
   const bookingsOn = Boolean(calls?.bookingsEnabled)
 
+  const casePanel = (
+    selected && (
+                    <>
+                      <button type="button" className={s.backdrop} onClick={closeCase} aria-label="Stäng ärendet" tabIndex={-1} />
+                      <aside className={s.panel} aria-label={`Ärende: ${selected.callerName ?? 'namn saknas'}`}>
+                        <CasePanel
+                          call={selected}
+                          editable={editable}
+                          bookings={bookingsOn ? bookings : undefined}
+                          query={filters.query}
+                          busy={busyRef === selected.ref}
+                          onClose={closeCase}
+                          onMove={status => moveCall(selected, status)}
+                          onSaveNote={async note => {
+                            const err = await patchCall(selected.ref!, { note })
+                            if (!err) setAnnouncement('Anteckningen är sparad.')
+                            return err
+                          }}
+                          onShowInCalendar={showInCalendar}
+                        />
+                      </aside>
+                    </>
+                  )
+  )
+
   return (
     <div className={s.root}>
       <header className={s.topbar}>
@@ -322,12 +351,12 @@ export default function ClientView({
             <span className={s.brandDivider} aria-hidden="true" />
             <div style={{ minWidth: 0 }}>
               <h1 className={s.businessName}>{name}</h1>
-              <p className={s.tagline}>Ärenden och bokningar från er AI-receptionist</p>
+              <p className={s.tagline}>Ärenden och bokningar från er digitala receptionist</p>
             </div>
           </div>
 
           <nav className={s.nav} aria-label="Sidans delar">
-            {VIEWS.filter(v => v.key !== 'arenden' || data.calls).map(v => (
+            {VIEWS.filter(v => (v.key !== 'arenden' && v.key !== 'idag') || data.calls).map(v => (
               <a
                 key={v.key}
                 href={`#${v.key}`}
@@ -362,6 +391,24 @@ export default function ClientView({
       </header>
 
       <main className={s.main}>
+        {view === 'idag' && data.calls && (
+          <div className={s.workspace} data-panel={selected ? 'open' : 'closed'}>
+            <div>
+              <ProcessingNotice count={processing} />
+              <TodayView
+                calls={list}
+                loading={loading}
+                editable={editable}
+                busyRef={busyRef}
+                flashRef={flashRef}
+                onOpen={openCase}
+                onMove={(call, status) => { void moveCall(call, status) }}
+              />
+            </div>
+            {casePanel}
+          </div>
+        )}
+
         {view === 'arenden' && data.calls && (
           <>
             <Overview
@@ -408,28 +455,7 @@ export default function ClientView({
                     />
                   )}
 
-                  {selected && (
-                    <>
-                      <button type="button" className={s.backdrop} onClick={closeCase} aria-label="Stäng ärendet" tabIndex={-1} />
-                      <aside className={s.panel} aria-label={`Ärende: ${selected.callerName ?? 'namn saknas'}`}>
-                        <CasePanel
-                          call={selected}
-                          editable={editable}
-                          bookings={bookingsOn ? bookings : undefined}
-                          query={filters.query}
-                          busy={busyRef === selected.ref}
-                          onClose={closeCase}
-                          onMove={status => moveCall(selected, status)}
-                          onSaveNote={async note => {
-                            const err = await patchCall(selected.ref!, { note })
-                            if (!err) setAnnouncement('Anteckningen är sparad.')
-                            return err
-                          }}
-                          onShowInCalendar={showInCalendar}
-                        />
-                      </aside>
-                    </>
-                  )}
+                  {casePanel}
                 </div>
               </>
             )}
