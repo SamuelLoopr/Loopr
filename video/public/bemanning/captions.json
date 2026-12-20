@@ -1,0 +1,86 @@
+[
+ {
+  "text": "Bemanningsfirman,",
+  "startMs": 3000,
+  "endMs": 4018,
+  "timestampMs": 3509,
+  "confidence": 1
+ },
+ {
+  "text": " hej!",
+  "startMs": 4091,
+  "endMs": 4600,
+  "timestampMs": 4345,
+  "confidence": 1
+ },
+ {
+  "text": " Vad",
+  "startMs": 4636,
+  "endMs": 4745,
+  "timestampMs": 4691,
+  "confidence": 1
+ },
+ {
+  "text": " gäller",
+  "startMs": 4782,
+  "endMs": 4964,
+  "timestampMs": 4873,
+  "confidence": 1
+ },
+ {
+  "text": " det?",
+  "startMs": 5036,
+  "endMs": 5473,
+  "timestampMs": 5255,
+  "confidence": 1
+ },
+ {
+  "text": " Hej,",
+  "startMs": 5500,
+  "endMs": 5791,
+  "timestampMs": 5645,
+  "confidence": 1
+ },
+ {
+  "text": " vi",
+  "startMs": 6082,
+  "endMs": 6227,
+  "timestampMs": 6155,
+  "confidence": 1
+ },
+ {
+  "text": " behöver",
+  "startMs": 6300,
+  "endMs": 6664,
+  "timestampMs": 6482,
+  "confidence": 1
+ },
+ {
+  "text": " två",
+  "startMs": 6736,
+  "endMs": 6955,
+  "timestampMs": 6845,
+  "confidence": 1
+ },
+ {
+  "text": " lagerarbetare",
+  "startMs": 7027,
+  "endMs": 7755,
+  "timestampMs": 7391,
+  "confidence": 1
+ },
+ {
+  "text": " i",
+  "startMs": 7791,
+  "endMs": 7827,
+  "timestampMs": 7809,
+  "confidence": 1
+ },
+ {
+  "text": " morgon.",
+  "startMs": 7900,
+  "endMs": 8409,
+  "timestampMs": 8155,
+  "confidence": 1
+ }
+]

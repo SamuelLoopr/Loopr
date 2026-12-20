@@ -1,0 +1,107 @@
+[
+ {
+  "text": "Tandkliniken,",
+  "startMs": 3000,
+  "endMs": 3873,
+  "timestampMs": 3436,
+  "confidence": 1
+ },
+ {
+  "text": " hej!",
+  "startMs": 3945,
+  "endMs": 4382,
+  "timestampMs": 4164,
+  "confidence": 1
+ },
+ {
+  "text": " Vad",
+  "startMs": 4455,
+  "endMs": 4527,
+  "timestampMs": 4491,
+  "confidence": 1
+ },
+ {
+  "text": " gäller",
+  "startMs": 4600,
+  "endMs": 4818,
+  "timestampMs": 4709,
+  "confidence": 1
+ },
+ {
+  "text": " det?",
+  "startMs": 4891,
+  "endMs": 5255,
+  "timestampMs": 5073,
+  "confidence": 1
+ },
+ {
+  "text": " Hej,",
+  "startMs": 5350,
+  "endMs": 5932,
+  "timestampMs": 5641,
+  "confidence": 1
+ },
+ {
+  "text": " jag",
+  "startMs": 6005,
+  "endMs": 6077,
+  "timestampMs": 6041,
+  "confidence": 1
+ },
+ {
+  "text": " behöver",
+  "startMs": 6150,
+  "endMs": 6441,
+  "timestampMs": 6295,
+  "confidence": 1
+ },
+ {
+  "text": " avboka",
+  "startMs": 6550,
+  "endMs": 6877,
+  "timestampMs": 6714,
+  "confidence": 1
+ },
+ {
+  "text": " min",
+  "startMs": 6986,
+  "endMs": 7095,
+  "timestampMs": 7041,
+  "confidence": 1
+ },
+ {
+  "text": " tid",
+  "startMs": 7241,
+  "endMs": 7386,
+  "timestampMs": 7314,
+  "confidence": 1
+ },
+ {
+  "text": " i",
+  "startMs": 7423,
+  "endMs": 7459,
+  "timestampMs": 7441,
+  "confidence": 1
+ },
+ {
+  "text": " morgon",
+  "startMs": 7532,
+  "endMs": 7750,
+  "timestampMs": 7641,
+  "confidence": 1
+ },
+ {
+  "text": " klockan",
+  "startMs": 7786,
+  "endMs": 8041,
+  "timestampMs": 7914,
+  "confidence": 1
+ },
+ {
+  "text": " tio.",
+  "startMs": 8114,
+  "endMs": 8768,
+  "timestampMs": 8441,
+  "confidence": 1
+ }
+]

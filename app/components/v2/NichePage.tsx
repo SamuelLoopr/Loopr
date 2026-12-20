@@ -4,6 +4,7 @@ import { Fraunces } from 'next/font/google'
 import s from './v2.module.css'
 import DemoRequestForm, { type DemoIndustry } from './DemoRequestForm'
 import { RevealObserver } from './Reveal'
+import HeroVideo from './HeroVideo'
 import { CONTACT, SALES_PHONE_DISPLAY, SALES_PHONE_TEL, SITE_URL } from '../site/config'
 
 // Branschsidorna /tandvard och /bemanning. Samma formspråk som startsidan
@@ -28,6 +29,8 @@ export interface NicheContent {
   flows: [string, string][]
   neverTitle?: string
   never?: string[]
+  /** Filerna i public/video/<video>-{desktop,mobile}.*, och en beskrivning. */
+  video: { name: string; label: string }
   /** Valfri sektion mellan flödena och mejlet: räkneexempel eller kundcase. */
   middle?: React.ReactNode
   mail: { badge?: string; /** Grå märkning. Rött är bara för Brådskande. */ badgeNeutral?: boolean; to: string; name: string; when: string; phone: string; promise?: string; text: string; label: string }
@@ -116,6 +119,14 @@ export default function NichePage({ c }: { c: NicheContent }) {
                 <span>{c.toast}</span>
               </div>
             </figure>
+          </div>
+        </section>
+
+        <section className={`${s.section} ${s.videoSection}`} aria-labelledby="se-hur">
+          <div className={s.wrap}>
+            <p className={s.eyebrow}>Film, 18 sekunder</p>
+            <h2 id="se-hur" className={s.h2}>Se hur det fungerar.</h2>
+            <HeroVideo name={c.video.name} label={c.video.label} />
           </div>
         </section>
 

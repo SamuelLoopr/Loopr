@@ -12,7 +12,10 @@ import s from './v2.module.css'
 
 const MOBILE = '(max-width: 959px)'
 
-export default function HeroVideo() {
+const DEFAULT_LABEL = 'Film: en kund ringer Rörfirman, den digitala receptionisten svarar, ärendet kommer på mejl och syns i översikten. Exemplet är påhittat.'
+
+/** `name` väljer filerna i public/video: hero, tandvard eller bemanning. */
+export default function HeroVideo({ name = 'hero', label = DEFAULT_LABEL }: { name?: string; label?: string } = {}) {
   const [variant, setVariant] = useState<'desktop' | 'mobile' | null>(null)
   const [muted, setMuted] = useState(true)
   const ref = useRef<HTMLVideoElement>(null)
@@ -41,15 +44,15 @@ export default function HeroVideo() {
   }
 
   return (
-    <figure className={s.heroVideo} aria-label="Film: en kund ringer Rörfirman, den digitala receptionisten svarar, ärendet kommer på mejl och syns i översikten. Exemplet är påhittat.">
+    <figure className={s.heroVideo} aria-label={label}>
       <picture>
-        <source media={MOBILE} srcSet="/video/hero-mobile-poster.webp" type="image/webp" />
-        <img src="/video/hero-desktop-poster.webp" alt="" width={1920} height={1080} fetchPriority="high" />
+        <source media={MOBILE} srcSet={`/video/${name}-mobile-poster.webp`} type="image/webp" />
+        <img src={`/video/${name}-desktop-poster.webp`} alt="" width={1920} height={1080} fetchPriority={name === 'hero' ? 'high' : 'low'} loading={name === 'hero' ? undefined : 'lazy'} />
       </picture>
       {variant && (
-        <video key={variant} ref={ref} autoPlay muted loop playsInline preload="auto" poster={`/video/hero-${variant}-poster.webp`} aria-hidden="true">
-          <source src={`/video/hero-${variant}.webm`} type="video/webm" />
-          <source src={`/video/hero-${variant}.mp4`} type="video/mp4" />
+        <video key={variant} ref={ref} autoPlay muted loop playsInline preload="auto" poster={`/video/${name}-${variant}-poster.webp`} aria-hidden="true">
+          <source src={`/video/${name}-${variant}.webm`} type="video/webm" />
+          <source src={`/video/${name}-${variant}.mp4`} type="video/mp4" />
         </video>
       )}
       {variant && HERO_VIDEO_SOUND && (

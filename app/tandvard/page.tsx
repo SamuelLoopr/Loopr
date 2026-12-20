@@ -39,6 +39,7 @@ const c: NicheContent = {
   title: <>Ingen tid ska bli tom <em>för att ingen hann svara.</em></>,
   lead:
     'Patienter ringer när ni har en patient i stolen, när telefontiden är slut och kvällen före sin tid. Loopr svarar direkt, tar avbokningen eller frågan och mejlar er, så att ni kan fylla tiden.',
+  video: { name: 'tandvard', label: 'Film: en patient ringer Tandkliniken kvällen före för att avboka, den digitala receptionisten tar namn, nummer och tid, avbokningen kommer på mejl och tiden syns som ledig i översikten. Exemplet är påhittat.' },
   chat: [
     ['ai', 'Tandkliniken, du pratar med den digitala receptionisten. Vad gäller det?'],
     ['user', 'Jag behöver avboka min tid i morgon klockan tio.'],

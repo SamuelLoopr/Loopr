@@ -26,6 +26,7 @@ const c: NicheContent = {
   title: <>Missa aldrig en beställning <em>för att alla var ute.</em></>,
   lead:
     'Kunder som behöver folk i morgon och kandidater som söker jobb ringer när rekryterarna är hos kund eller i intervju. Loopr svarar direkt, tar ärendet och markerar det som brådskar.',
+  video: { name: 'bemanning', label: 'Film: en kund ringer Bemanningsfirman och behöver två lagerarbetare i morgon, ärendet markeras som brådskande, kommer på mejl och syns i översikten. Exemplet är påhittat.' },
   chat: [
     ['ai', 'Hej, du pratar med den digitala receptionisten. Vad gäller det?'],
     ['user', 'Vi behöver två lagerarbetare i morgon, sju till fyra.'],
