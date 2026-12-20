@@ -5,7 +5,7 @@ import { CALLER, COMPANY, ISSUE, LINES } from './script'
 import { body, C, display, DURATION, FPS } from './theme'
 
 // Hero-video för tryloopr.se, 18 s i loop.
-// 0–3 s ringer · 3–9 s samtalet · 9–13 s mejlet · 13–16 s översikten · 16–18 s avslut.
+// 0–3 s ringer · 3–9,6 s samtalet · 9,6–13 s mejlet · 13–16 s översikten · 16–18 s avslut.
 // Sista halvsekunden tonar tillbaka till första bilden så att loopen inte hackar.
 
 const s = (sec: number) => Math.round(sec * FPS)
@@ -35,15 +35,15 @@ export const Hero = () => {
         </Split>
       </Layer>
 
-      <Layer opacity={fade(frame, s(3), s(9.2))}>
+      <Layer opacity={fade(frame, s(3), s(9.8))}>
         <Split portrait={portrait} u={u} title="Receptionisten svarar." eyebrow="Digital receptionist">
           <Phone u={portrait ? u * 1.3 : u} frame={frame} big={portrait} />
         </Split>
       </Layer>
 
-      <Layer opacity={fade(frame, s(9), s(13.2))}>
+      <Layer opacity={fade(frame, s(9.6), s(13.2))}>
         <Split portrait={portrait} u={u} title="Ni får ärendet på mejl." eyebrow="Direkt efter samtalet">
-          <Mail u={u} frame={frame - s(9)} />
+          <Mail u={u} frame={frame - s(9.6)} />
         </Split>
       </Layer>
 

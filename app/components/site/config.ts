@@ -67,7 +67,7 @@ export const HERO_AUDIO_SRC: string | null = null
 
 // Hero-filmens ljudknapp. Slå på först när en riktig inspelning ligger i
 // video/public/samtal.mp3 och filmen är omrenderad.
-export const HERO_VIDEO_SOUND = false
+export const HERO_VIDEO_SOUND = true
 
 // Kundcitat. Lägg bara in citat som kunden godkänt skriftligt. Tom lista:
 // citatdelen visas inte.

@@ -1,4 +1,7 @@
 // Undertexter ord för ord från public/samtal.mp3 med whisper.cpp.
+// OBS: på det TTS-genererade spåret (20 dec) gav whisper ordfragment och fel
+// tider (allt flyttat till 0 s). captions.json byggs då i stället från
+// ElevenLabs tidsstämplar. Använd detta skript för en riktig inspelning.
 // Laddar ned whisper.cpp och språkmodellen första gången (ca 1,5 GB för "medium").
 // Kör: npm run captions
 import path from 'node:path'

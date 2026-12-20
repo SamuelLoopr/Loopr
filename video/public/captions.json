@@ -1,1 +1,107 @@
-[]
+[
+ {
+  "text": "Rörfirman,",
+  "startMs": 3000,
+  "endMs": 3873,
+  "timestampMs": 3436,
+  "confidence": 1
+ },
+ {
+  "text": " hej!",
+  "startMs": 3945,
+  "endMs": 4309,
+  "timestampMs": 4127,
+  "confidence": 1
+ },
+ {
+  "text": " Vad",
+  "startMs": 4527,
+  "endMs": 4600,
+  "timestampMs": 4564,
+  "confidence": 1
+ },
+ {
+  "text": " gäller",
+  "startMs": 4673,
+  "endMs": 4891,
+  "timestampMs": 4782,
+  "confidence": 1
+ },
+ {
+  "text": " det?",
+  "startMs": 4964,
+  "endMs": 5327,
+  "timestampMs": 5145,
+  "confidence": 1
+ },
+ {
+  "text": "Hej,",
+  "startMs": 5400,
+  "endMs": 5691,
+  "timestampMs": 5545,
+  "confidence": 1
+ },
+ {
+  "text": " det",
+  "startMs": 5982,
+  "endMs": 6200,
+  "timestampMs": 6091,
+  "confidence": 1
+ },
+ {
+  "text": " läcker",
+  "startMs": 6273,
+  "endMs": 6636,
+  "timestampMs": 6455,
+  "confidence": 1
+ },
+ {
+  "text": " under",
+  "startMs": 6745,
+  "endMs": 6855,
+  "timestampMs": 6800,
+  "confidence": 1
+ },
+ {
+  "text": " diskbänken.",
+  "startMs": 7036,
+  "endMs": 7873,
+  "timestampMs": 7455,
+  "confidence": 1
+ },
+ {
+  "text": " Kan",
+  "startMs": 8018,
+  "endMs": 8164,
+  "timestampMs": 8091,
+  "confidence": 1
+ },
+ {
+  "text": " någon",
+  "startMs": 8188,
+  "endMs": 8382,
+  "timestampMs": 8285,
+  "confidence": 1
+ },
+ {
+  "text": " komma",
+  "startMs": 8455,
+  "endMs": 8673,
+  "timestampMs": 8564,
+  "confidence": 1
+ },
+ {
+  "text": " i",
+  "startMs": 8745,
+  "endMs": 8782,
+  "timestampMs": 8764,
+  "confidence": 1
+ },
+ {
+  "text": " dag?",
+  "startMs": 8818,
+  "endMs": 9327,
+  "timestampMs": 9073,
+  "confidence": 1
+ }
+]
