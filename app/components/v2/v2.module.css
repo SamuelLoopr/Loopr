@@ -314,3 +314,57 @@
 .heroVideoSound { position: absolute; right: 12px; bottom: 12px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(14,12,20,.7); color: #f4f1fa; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); }
 
 .videoSection .heroVideo { margin-top: 28px; }
+
+/* ── Branscher: tandvård och bemanning ─────────────────────────────────── */
+
+.form select { min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; font-weight: 400; }
+.form select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Raden under rubriken i hero på startsidan */
+.specialists { margin: 18px 0 0; font-size: 15px; font-weight: 600; color: var(--muted); }
+.specialistLinks { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 22px; }
+.specialistLink {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--paper);
+  color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none;
+  transition: border-color .2s, transform .2s;
+}
+.specialistLink:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+/* Sektionen "Byggd för er bransch" */
+.nicheGrid { display: grid; gap: 16px; margin-top: 32px; }
+@media (min-width: 760px) { .nicheGrid { grid-template-columns: 1fr 1fr; } }
+.nicheCard {
+  display: grid; gap: 10px; padding: 28px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow);
+  color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s;
+}
+.nicheCard:hover { border-color: var(--accent); transform: translateY(-2px); }
+.nicheCard h3 { margin: 0; font-family: var(--font-display), Georgia, serif; font-weight: 500; font-size: 26px; }
+.nicheCard p { margin: 0; color: var(--muted); }
+.nicheCard ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.nicheCardMore { color: var(--accent); font-weight: 700; margin-top: 6px; }
+.nicheOther { margin-top: 20px; color: var(--muted); }
+.nicheOther a { color: var(--accent); font-weight: 600; }
+
+/* Branschsidorna */
+.nicheList { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+.nicheList li { padding: 16px 18px 16px 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); position: relative; font-size: 17px; }
+.nicheList li::before { content: '✕'; position: absolute; left: 18px; top: 16px; color: var(--urgent); font-weight: 700; }
+.nicheMore { margin-top: 28px; color: var(--muted); }
+.nicheMore a { color: var(--accent); font-weight: 600; }
+
+.calc { margin-top: 28px; padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper); box-shadow: var(--shadow); }
+.calcTag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.calcRows { margin: 18px 0 0; display: grid; gap: 10px; }
+.calcRows div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dashed var(--line); padding-bottom: 10px; }
+.calcRows dt { color: var(--muted); }
+.calcRows dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.calcNote { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+.privacy { display: grid; gap: 12px; margin-top: 24px; padding: 0; list-style: none; }
+.privacy li { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); }
+.privacy strong { display: block; margin-bottom: 2px; }
+.privacy span { color: var(--muted); }
+
+.mailBadgeNeutral { background: var(--accent-soft); color: var(--accent); }

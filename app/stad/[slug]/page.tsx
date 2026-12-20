@@ -5,7 +5,7 @@ import s from '../../components/site/site.module.css'
 import { SiteShell, CallButtons } from '../../components/site/SiteShell'
 import { FaqSection, LinkList } from '../../components/site/SeoParts'
 import { CASE, SITE_URL } from '../../components/site/config'
-import { CITIES, cityBySlug, existingIndustries, INDUSTRIES } from '@/content'
+import { CITIES, cityBySlug, existingIndustries, INDUSTRIES, OWN_PAGE } from '@/content'
 
 // Mall för stadssidorna. Innehållet ligger i content/stader/<slug>.ts.
 
@@ -99,7 +99,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <ul className={s.cards}>
             {featured.map(i => (
               <li key={i.slug}>
-                <Link href={`/bransch/${i.slug}`}>
+                <Link href={OWN_PAGE[i.slug] ?? `/bransch/${i.slug}`}>
                   <strong>{i.name}</strong>
                   <span>{i.description}</span>
                 </Link>
@@ -109,7 +109,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <LinkList
             id="fler-branscher"
             heading="Fler branscher"
-            links={[...others.map(i => ({ href: `/bransch/${i.slug}`, label: i.name })), { href: '/branscher', label: 'Alla branscher' }]}
+            links={[...others.map(i => ({ href: OWN_PAGE[i.slug] ?? `/bransch/${i.slug}`, label: i.name })), { href: '/branscher', label: 'Alla branscher' }]}
           />
         </div>
       </section>

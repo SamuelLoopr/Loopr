@@ -7,11 +7,16 @@ const nextConfig = {
   // Äldre sidor med tidigare erbjudande (recensioner, AI-byrå, gamla priser)
   // skickas permanent (301) till startsidan.
   async redirects() {
-    return ['/om-loopr', '/varfor-loopr', '/om-grundaren', '/byra', '/uppgradera'].map(source => ({
-      source,
-      destination: '/',
-      statusCode: 301,
-    }))
+    return [
+      ...['/om-loopr', '/varfor-loopr', '/om-grundaren', '/byra', '/uppgradera'].map(source => ({
+        source,
+        destination: '/',
+        statusCode: 301,
+      })),
+      // De gamla branschsidorna ersätts av egna sidor.
+      { source: '/bransch/tandlakare', destination: '/tandvard', statusCode: 301 },
+      { source: '/bransch/bemanning', destination: '/bemanning', statusCode: 301 },
+    ]
   },
 }
 module.exports = nextConfig

@@ -132,6 +132,13 @@ export default function HomePage() {
               <h1 id="hero-title" className={s.h1}>
                 Varje samtal blir besvarat, <em>även när ni inte hinner.</em>
               </h1>
+              <div>
+                <p className={s.specialists}>Specialister på tandvårdskliniker och bemanningsföretag</p>
+                <div className={s.specialistLinks}>
+                  <Link className={s.specialistLink} href="/tandvard">Tandvård <span aria-hidden="true">→</span></Link>
+                  <Link className={s.specialistLink} href="/bemanning">Bemanning <span aria-hidden="true">→</span></Link>
+                </div>
+              </div>
               <p className={s.lead}>
                 Loopr svarar i telefon när ni är hos en kund, äter lunch eller har stängt. Kunden får svar på
                 svenska, och ni får ärendet på mejl.
@@ -168,6 +175,42 @@ export default function HomePage() {
             <p className={s.eyebrow}>Film, 18 sekunder</p>
             <h2 id="se-hur" className={s.h2}>Se hur det fungerar.</h2>
             <HeroVideo />
+          </div>
+        </section>
+
+        {/* Branscher */}
+        <section className={`${s.section} ${s.sectionAlt}`} aria-labelledby="er-bransch">
+          <div className={s.wrap}>
+            <p className={s.eyebrow} data-reveal>Branscher</p>
+            <h2 id="er-bransch" className={s.h2} data-reveal>Byggd för er bransch.</h2>
+            <p className={s.lead} data-reveal>
+              Loopr fungerar för alla småföretag som missar samtal. Två branscher känner vi extra väl.
+            </p>
+            <div className={s.nicheGrid}>
+              <Link className={s.nicheCard} href="/tandvard" data-reveal>
+                <h3>Tandvårdskliniker</h3>
+                <p>Avbokningar kvällen före, nya patienter och frågor när ni står vid stolen.</p>
+                <ul>
+                  <li>Avbokning och ombokning dygnet runt</li>
+                  <li>Akuta samtal markeras och hänvisas till 1177/112</li>
+                  <li>Ingen medicinsk rådgivning, inga personnummer</li>
+                </ul>
+                <span className={s.nicheCardMore}>Läs om tandvård →</span>
+              </Link>
+              <Link className={s.nicheCard} href="/bemanning" data-reveal style={{ ['--d' as string]: '90ms' }}>
+                <h3>Bemanningsföretag</h3>
+                <p>Kunder och kandidater som ringer när rekryterarna är ute.</p>
+                <ul>
+                  <li>Beställningar med behov, tid och kontakt</li>
+                  <li>Kandidater med yrke och ort</li>
+                  <li>&quot;Behöver någon i morgon&quot; markeras brådskande</li>
+                </ul>
+                <span className={s.nicheCardMore}>Läs om bemanning →</span>
+              </Link>
+            </div>
+            <p className={s.nicheOther} data-reveal>
+              Andra branscher, som hantverkare, städ och redovisning: <Link href="/branscher">se alla branscher</Link>.
+            </p>
           </div>
         </section>
 
@@ -366,6 +409,8 @@ export default function HomePage() {
             </p>
           </div>
           <nav aria-label="Sidfot">
+            <Link href="/tandvard">Tandvård</Link>
+            <Link href="/bemanning">Bemanning</Link>
             <Link href="/branscher">Branscher</Link>
             <Link href="/integritetspolicy">Integritetspolicy</Link>
             <Link href="/sakerhet">Säkerhet</Link>

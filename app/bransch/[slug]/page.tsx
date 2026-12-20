@@ -5,7 +5,7 @@ import s from '../../components/site/site.module.css'
 import { SiteShell, CallButtons } from '../../components/site/SiteShell'
 import { FaqSection, LinkList } from '../../components/site/SeoParts'
 import { SITE_URL } from '../../components/site/config'
-import { INDUSTRIES, industryBySlug, existingIndustries } from '@/content'
+import { INDUSTRIES, industryBySlug, existingIndustries, OWN_PAGE } from '@/content'
 
 // Mall för branschsidorna. Innehållet ligger i content/branscher/<slug>.ts.
 
@@ -139,7 +139,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             id="narliggande"
             heading="Närliggande branscher"
             links={[
-              ...related.map(r => ({ href: `/bransch/${r.slug}`, label: r.name })),
+              ...related.map(r => ({ href: OWN_PAGE[r.slug] ?? `/bransch/${r.slug}`, label: r.name })),
               { href: '/branscher', label: 'Alla branscher' },
               { href: '/', label: 'Till startsidan' },
             ]}

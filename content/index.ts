@@ -69,3 +69,6 @@ export const cityBySlug = (slug: string) => CITIES.find(p => p.slug === slug)
 /** Bara sidor som finns, så att en länk aldrig pekar på en 404. */
 export const existingIndustries = (slugs: string[]) =>
   slugs.map(industryBySlug).filter((p): p is IndustryPage => Boolean(p))
+
+/** Branscher som har en egen sida i stället för /bransch/[slug] (301 i next.config.js). */
+export const OWN_PAGE: Record<string, string> = { tandlakare: '/tandvard', bemanning: '/bemanning' }

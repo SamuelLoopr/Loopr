@@ -4,7 +4,18 @@ import s from './v2.module.css'
 
 // Formuläret för "Få en gratis demo med eget nummer". Skickar till
 // /api/demo-request, som sparar en lead i CRM:et och mejlar Loopr.
-export default function DemoRequestForm() {
+//
+// Bransch är en lista. Den är förvald efter sidan: Tandvård på /tandvard,
+// Bemanning på /bemanning, ingen förval på startsidan. Värdet sparas i samma
+// fält som förut (leads.industry), så ingen databasändring behövs.
+
+export const DEMO_INDUSTRIES = ['Tandvård', 'Bemanning', 'Annat'] as const
+export type DemoIndustry = (typeof DEMO_INDUSTRIES)[number]
+
+export default function DemoRequestForm({
+  industry,
+  submitLabel = 'Få en gratis demo',
+}: { industry?: DemoIndustry; submitLabel?: string } = {}) {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -52,7 +63,10 @@ export default function DemoRequestForm() {
       </label>
       <label>
         <span>Bransch</span>
-        <input name="industry" required maxLength={80} placeholder="T.ex. VVS, städ, tandläkare" />
+        <select name="industry" required defaultValue={industry ?? ''}>
+          <option value="" disabled>Välj bransch</option>
+          {DEMO_INDUSTRIES.map(i => <option key={i} value={i}>{i}</option>)}
+        </select>
       </label>
       {/* Fälla för robotar: osynlig för människor, ska lämnas tom. */}
       <label className={s.hp} aria-hidden="true">
@@ -60,7 +74,7 @@ export default function DemoRequestForm() {
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
       <button className={`${s.btn} ${s.btnPrimary}`} type="submit" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Skickar…' : 'Få en gratis demo'}
+        {state === 'sending' ? 'Skickar…' : submitLabel}
       </button>
       {error && <p className={s.formError} role="alert">{error}</p>}
       <p className={s.note}>
