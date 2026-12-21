@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import BrandLogo from '@/app/components/BrandLogo'
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import SignOutButton from './SignOutButton'
 
 interface NavItem {
@@ -61,32 +62,23 @@ const navGroups: NavGroup[] = [
 
 export default function Sidebar() {
   const pathname = usePathname()
+  const [open, setOpen] = useState(false)
 
-  return (
-    <aside
-      className="flex flex-col h-full w-64 shrink-0 py-6 px-3 overflow-y-auto"
-      style={{
-        backgroundColor: 'rgba(21,19,19,0.85)',
-        borderRight: '1px solid rgba(255,255,255,0.08)',
-      }}
-    >
-      {/* Logo */}
-      <div className="px-3 mb-8">
-        <BrandLogo tone="dark" height={30} />
-        <div className="text-xs mt-1.5" style={{ color: 'var(--slate)' }}>
-          AI-receptionist & recensioner
-        </div>
-      </div>
+  // Stäng mobilmenyn när man navigerar.
+  useEffect(() => { setOpen(false) }, [pathname])
 
-      {/* Navigation */}
-      <nav className="flex-1 space-y-6">
+  const linkStyle = (active: boolean) => ({
+    color: active ? 'var(--cream)' : 'var(--slate)',
+    backgroundColor: active ? 'rgba(139,92,246,0.18)' : 'transparent',
+  })
+
+  const nav = (
+    <>
+      <nav className="flex-1 space-y-5" aria-label="Huvudmeny">
         {navGroups.map((group, gi) => (
           <div key={gi}>
             {group.heading && (
-              <p
-                className="text-[10px] font-semibold tracking-widest px-3 mb-2"
-                style={{ color: 'var(--slate)' }}
-              >
+              <p className="text-[12px] font-medium px-3 mb-1" style={{ color: 'var(--slate)' }}>
                 {group.heading}
               </p>
             )}
@@ -97,15 +89,11 @@ export default function Sidebar() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors"
-                      style={{
-                        color: active ? 'var(--cream)' : 'var(--slate)',
-                        backgroundColor: active ? 'rgba(168,85,247,0.2)' : 'transparent',
-                        borderLeft: active ? '2px solid var(--brick)' : '2px solid transparent',
-                      }}
+                      aria-current={active ? 'page' : undefined}
+                      className="block px-3 py-2 rounded-md text-sm"
+                      style={linkStyle(active)}
                     >
-                      <span className="text-base leading-none">{item.icon}</span>
-                      <span>{item.label}</span>
+                      {item.label}
                     </Link>
                   </li>
                 )
@@ -115,25 +103,55 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* Profile link at bottom */}
-      <div className="mt-6 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-        <Link
-          href="/profile"
-          className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors"
-          style={{
-            color: pathname === '/profile' ? 'var(--cream)' : 'var(--slate)',
-            backgroundColor: pathname === '/profile' ? 'rgba(168,85,247,0.2)' : 'transparent',
-            borderLeft: pathname === '/profile' ? '2px solid var(--brick)' : '2px solid transparent',
-          }}
-        >
-          <span className="text-base leading-none">👤</span>
-          <span>Profil</span>
+      <div className="mt-6 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+        <Link href="/profile" className="block px-3 py-2 rounded-md text-sm" style={linkStyle(pathname === '/profile')}>
+          Profil
         </Link>
-
         <div className="mt-1">
           <SignOutButton />
         </div>
       </div>
-    </aside>
+    </>
+  )
+
+  return (
+    <>
+      {/* Mobil: smal rad överst med logga och menyknapp. */}
+      <header
+        className="md:hidden flex items-center justify-between px-4 h-14 shrink-0"
+        style={{ backgroundColor: 'var(--ink)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}
+      >
+        <Link href="/dashboard" aria-label="Till dashboarden"><BrandLogo tone="dark" height={24} /></Link>
+        <button
+          onClick={() => setOpen(o => !o)}
+          aria-expanded={open}
+          aria-controls="mobilmeny"
+          className="px-3 py-1.5 rounded-md text-sm"
+          style={{ color: 'var(--cream)', border: '1px solid rgba(255,255,255,0.2)' }}
+        >
+          {open ? 'Stäng' : 'Meny'}
+        </button>
+      </header>
+      {open && (
+        <div
+          id="mobilmeny"
+          className="md:hidden fixed inset-x-0 top-14 bottom-0 z-50 overflow-y-auto px-3 py-4 flex flex-col"
+          style={{ backgroundColor: 'var(--ink)' }}
+        >
+          {nav}
+        </div>
+      )}
+
+      {/* Dator: fast meny till vänster. */}
+      <aside
+        className="hidden md:flex flex-col h-full w-60 shrink-0 py-6 px-3 overflow-y-auto"
+        style={{ backgroundColor: 'var(--ink)', borderRight: '1px solid rgba(255,255,255,0.1)' }}
+      >
+        <Link href="/dashboard" aria-label="Till dashboarden" className="px-3 mb-8 block">
+          <BrandLogo tone="dark" height={28} />
+        </Link>
+        {nav}
+      </aside>
+    </>
   )
 }

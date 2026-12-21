@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Panel from '@/app/components/Panel'
 import type { AdminNumberRow } from '@/app/api/admin/numbers/route'
 
 // Admin: alla nummer, vart de går och om de mår bra. Bara läsning — sidan har
@@ -38,7 +37,7 @@ export default function NummerPage() {
       {!rows && !error && <p className="text-white/50">Hämtar…</p>}
 
       {rows && (
-        <Panel>
+        <div className="rounded-lg p-4 overflow-x-auto" style={{ border: '1px solid rgba(255,255,255,0.12)' }}>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="text-white/50">
@@ -70,7 +69,7 @@ export default function NummerPage() {
               </tbody>
             </table>
           </div>
-        </Panel>
+        </div>
       )}
     </div>
   )

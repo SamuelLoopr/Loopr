@@ -10,10 +10,19 @@ import ColorBends from './ColorBends'
 const QUIET_PATHS = new Set(['/', '/integritetspolicy', '/sakerhet', '/branscher'])
 // Bransch- och stadssidorna (content/) använder samma ljusa mall.
 const QUIET_PREFIXES = ['/bransch/', '/stad/']
+// Mina egna sidor (dashboard-gruppen och inloggningen) är platta, utan effekter.
+// Kundvyn (/master/...) står inte här och behåller sin bakgrund.
+const OPERATOR_ROUTES = [
+  'ai-agents', 'ai-audit-maker', 'aktiva-klienter', 'booked-meetings', 'bos', 'clients',
+  'cold-call', 'community', 'crm', 'dashboard', 'kop-minuter', 'lead-finder', 'marknadsfor',
+  'master-demo', 'nummer', 'profile', 'proposals', 'review-automation', 'rostval',
+  'skicka-betalningar', 'speed-to-lead', 'utbildning', 'login',
+]
+const isOperatorPage = (p: string) => OPERATOR_ROUTES.some(r => p === `/${r}` || p.startsWith(`/${r}/`))
 
 export default function SiteBackground() {
   const pathname = usePathname()
-  if (QUIET_PATHS.has(pathname) || QUIET_PREFIXES.some(p => pathname.startsWith(p))) return null
+  if (isOperatorPage(pathname) || QUIET_PATHS.has(pathname) || QUIET_PREFIXES.some(p => pathname.startsWith(p))) return null
   return (
     <ColorBends
       color="#A855F7"

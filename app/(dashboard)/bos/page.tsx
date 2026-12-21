@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
-import Panel from '@/app/components/Panel'
 import { supabase } from '@/lib/supabase'
 import { isMissingColumn } from '@/lib/db-errors'
 import { SECTIONS, sectionFlags } from '@/lib/master-sections'
@@ -29,7 +28,7 @@ interface Row {
   calls: number
   /** Calls per CRM group key — see CRM_GROUPS. */
   byGroup: Record<string, number>
-  /** Contact requests still at "Ny". */
+  /** Contact requests still at"Ny". */
   openRequests: number
   lastCallAt: string | null
 }
@@ -66,6 +65,9 @@ async function loadCalls(): Promise<CallAgg[]> {
   }
   return []
 }
+
+// Platt kort: tunn kant, ingen skugga eller effekt.
+const FLAT = { border: '1px solid rgba(255,255,255,0.12)', backgroundColor: 'rgba(255,255,255,0.02)' }
 
 export default function BosListPage() {
   const [rows, setRows] = useState<Row[]>([])
@@ -157,22 +159,15 @@ export default function BosListPage() {
   const liveCount = rows.filter(r => r.hasNumber || r.calls > 0).length
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
-      <div className="mb-6">
-        <p className="text-[11px] font-semibold tracking-widest uppercase mb-2" style={{ color: 'var(--brick)' }}>
-          Business Operating System
-        </p>
-        <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--cream)', fontFamily: 'Arial, Helvetica, sans-serif' }}>
-          🧩 Bygg BOS
-        </h1>
+    <div className="max-w-6xl mx-auto">
+      <div className="mb-5">
+        <h1 className="text-2xl font-semibold mb-1" style={{ color: 'var(--cream)' }}>Bygg BOS</h1>
         <p className="text-sm max-w-2xl" style={{ color: 'var(--slate)' }}>
-          Klientens egen sida: samtalen, uppföljningen och allt annat på en länk — utan inloggning.
-          Klienten sätter status och skriver anteckningar själv. Det är samma länk som Master Demo,
-          så sektionerna du slår av och på här gäller där också.
+          Klientens egen sida utan inloggning. Samma länk som Master Demo, så sektionerna gäller där också.
         </p>
       </div>
 
-      <Panel padding="p-4" enableTilt={false} className="mb-5">
+      <div className="rounded-lg p-4 mb-5" style={FLAT}>
         <div className="flex gap-3 flex-wrap items-center">
           <input
             value={query}
@@ -188,30 +183,30 @@ export default function BosListPage() {
             {liveCount} av {rows.length} har nummer eller samtal
           </span>
         </div>
-      </Panel>
+      </div>
 
       {error && (
-        <Panel padding="p-4" enableTilt={false} className="mb-5">
+        <div className="rounded-lg p-4 mb-5" style={FLAT}>
           <p className="text-xs" style={{ color: '#ef4444' }}>⚠️ {error}</p>
-        </Panel>
+        </div>
       )}
 
       {loading ? (
-        <Panel padding="p-10" enableTilt={false}>
+        <div className="rounded-lg p-10" style={FLAT}>
           <p className="text-sm text-center" style={{ color: 'var(--slate)' }}>Laddar klienter…</p>
-        </Panel>
+        </div>
       ) : visible.length === 0 ? (
-        <Panel padding="p-10" enableTilt={false}>
+        <div className="rounded-lg p-10" style={FLAT}>
           <p className="text-sm text-center" style={{ color: 'var(--slate)' }}>
             {rows.length === 0
               ? 'Inga AI-agenter än — skapa en receptionist först, så kan du bygga en BOS för den.'
               : 'Ingen klient matchar din sökning.'}
           </p>
-        </Panel>
+        </div>
       ) : (
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {visible.map(r => (
-            <Panel key={r.agentId} padding="p-5" enableTilt={false} className="flex flex-col">
+            <div key={r.agentId} className="rounded-lg p-4 md:p-5 flex flex-col min-w-0" style={FLAT}>
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div
@@ -225,12 +220,12 @@ export default function BosListPage() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-sm font-bold truncate" style={{ color: 'var(--cream)' }}>{r.title}</h3>
-                    <p className="text-[11px] truncate" style={{ color: 'var(--slate)' }}>{r.subtitle}</p>
+                    <p className="text-[13px] truncate" style={{ color: 'var(--slate)' }}>{r.subtitle}</p>
                   </div>
                 </div>
                 {r.openRequests > 0 && (
                   <span
-                    className="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full"
+                    className="shrink-0 text-[12px] font-bold px-2.5 py-1 rounded-full"
                     style={{ backgroundColor: 'var(--brick)', color: 'white' }}
                     title="Förfrågningar som klienten inte har följt upp än"
                   >
@@ -242,7 +237,7 @@ export default function BosListPage() {
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {r.clientMode !== null && (
                   <span
-                    className="text-[10px] font-semibold px-2 py-1 rounded-md"
+                    className="text-[12px] font-semibold px-2 py-1 rounded-md"
                     style={r.clientMode
                       ? { backgroundColor: 'rgba(59,130,246,0.15)', color: '#93c5fd', border: '1px solid rgba(96,165,250,0.35)' }
                       : { backgroundColor: 'rgba(255,255,255,0.04)', color: 'var(--slate)', border: '1px solid rgba(255,255,255,0.1)' }}
@@ -258,7 +253,7 @@ export default function BosListPage() {
 
               {r.calls > 0 ? (
                 <div
-                  className="grid grid-cols-4 gap-1.5 mb-4 text-center"
+                  className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-4 text-center"
                   aria-label="Klientens samtal per status"
                 >
                   {CRM_GROUPS.map(g => (
@@ -268,18 +263,18 @@ export default function BosListPage() {
                       <p className="text-base font-bold" style={{ color: g.key === 'nya' && r.byGroup[g.key] ? 'var(--brick)' : 'var(--cream)' }}>
                         {r.byGroup[g.key]}
                       </p>
-                      <p className="text-[9.5px] leading-tight px-1" style={{ color: 'var(--slate)' }}>{g.label}</p>
+                      <p className="text-[12px] leading-tight px-1" style={{ color: 'var(--slate)' }}>{g.label}</p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-[11px] mb-4" style={{ color: 'var(--slate)' }}>
+                <p className="text-[13px] mb-4" style={{ color: 'var(--slate)' }}>
                   {r.hasNumber ? 'Inga samtal än.' : 'Inga samtal — koppla ett nummer till receptionisten för att ta emot samtal.'}
                 </p>
               )}
 
               {r.lastCallAt && (
-                <p className="text-[11px] mb-3 -mt-2" style={{ color: 'var(--slate)' }}>
+                <p className="text-[13px] mb-3 -mt-2" style={{ color: 'var(--slate)' }}>
                   Senaste samtal {WHEN.format(new Date(r.lastCallAt))} · {r.calls} totalt
                 </p>
               )}
@@ -311,7 +306,7 @@ export default function BosListPage() {
                   </a>
                 )}
               </div>
-            </Panel>
+            </div>
           ))}
         </div>
       )}
@@ -322,7 +317,7 @@ export default function BosListPage() {
 function Chip({ ok, label }: { ok: boolean; label: string }) {
   return (
     <span
-      className="text-[10px] px-2 py-1 rounded-md"
+      className="text-[12px] px-2 py-1 rounded-md"
       style={{
         backgroundColor: ok ? 'rgba(168,85,247,0.12)' : 'rgba(255,255,255,0.04)',
         color: ok ? 'var(--brick)' : 'var(--slate)',

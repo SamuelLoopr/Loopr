@@ -125,13 +125,13 @@ function LoginForm() {
     fontSize: 12,
     fontWeight: 600,
     letterSpacing: '0.04em',
-    color: 'rgba(255,255,255,0.55)',
+    color: '#A3ADB8',
     marginBottom: 7,
   }
 
   if (checkingSession) {
     return (
-      <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 14, textAlign: 'center' }}>
+      <p style={{ color: '#A3ADB8', fontSize: 14, textAlign: 'center' }}>
         Kontrollerar session…
       </p>
     )
@@ -199,16 +199,15 @@ function LoginForm() {
         style={{
           width: '100%',
           padding: '13px 20px',
-          borderRadius: 14,
+          borderRadius: 8,
           border: 'none',
           fontSize: 15,
           fontWeight: 700,
           color: '#fff',
           cursor: loading ? 'default' : 'pointer',
           opacity: loading ? 0.6 : 1,
-          background: 'linear-gradient(135deg, #A855F7 0%, #7C3AED 100%)',
-          transition: 'opacity 0.2s, transform 0.2s',
-        }}
+          background: '#6d28d9',
+                  }}
       >
         {loading ? 'Loggar in…' : 'Logga in'}
       </button>
@@ -232,11 +231,9 @@ export default function LoginPage() {
           width: '100%',
           maxWidth: 400,
           padding: '34px 30px',
-          borderRadius: 20,
-          backgroundColor: 'rgba(21,19,19,0.78)',
-          border: '1px solid rgba(255,255,255,0.1)',
-          backdropFilter: 'blur(12px)',
-          boxShadow: '0 24px 60px rgba(0,0,0,0.45)',
+          borderRadius: 12,
+          backgroundColor: 'var(--ink)',
+          border: '1px solid rgba(255,255,255,0.14)',
         }}
       >
         <div style={{ marginBottom: 26 }}>
@@ -247,19 +244,18 @@ export default function LoginPage() {
               fontWeight: 700,
               margin: '18px 0 6px',
               color: 'var(--cream)',
-              fontFamily: 'Arial, Helvetica, sans-serif',
             }}
           >
             Logga in
           </h1>
-          <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'rgba(255,255,255,0.45)', margin: 0 }}>
+          <p style={{ fontSize: 13.5, lineHeight: 1.55, color: '#A3ADB8', margin: 0 }}>
             Dashboarden är privat. Logga in med kontot du fått tilldelat.
           </p>
         </div>
 
         <Suspense
           fallback={
-            <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 14, textAlign: 'center' }}>
+            <p style={{ color: '#A3ADB8', fontSize: 14, textAlign: 'center' }}>
               Laddar…
             </p>
           }

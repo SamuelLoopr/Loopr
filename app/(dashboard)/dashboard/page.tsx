@@ -4,8 +4,6 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { LEAD_STATUS, LEAD_STATUSES } from '@/lib/lead-status'
-import Panel from '../../components/Panel'
-import Particles from '../../components/Particles'
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 const TODAY = new Date().toISOString().split('T')[0]
@@ -46,60 +44,31 @@ interface Meeting { id: string; title: string; scheduled_at: string; status: str
 interface Activity { id: string; description: string; created_at: string }
 
 // ─── Small reusable pieces ────────────────────────────────────────────────────
-function StatCard({
-  label, value, goal, sub,
-}: { label: string; value: number | string; goal?: number; sub?: string }) {
+// Platta kort: tunn kant, ingen skugga, inga effekter.
+function Card({ children }: { children: React.ReactNode }) {
   return (
-    <Panel padding="p-4" className="flex-1 min-w-[130px]" tiltMaxAngle={6}>
-      <p className="text-[10px] tracking-widest uppercase mb-2" style={{ color: 'var(--slate)' }}>
-        {label}
-      </p>
-      <p className="text-3xl font-bold" style={{ fontFamily: 'Arial, Helvetica, sans-serif', color: 'var(--cream)' }}>
-        {value}
-      </p>
-      {goal != null && (
-        <p className="text-xs mt-1" style={{ color: 'var(--slate)' }}>mål {goal}</p>
-      )}
-      {sub && (
-        <p className="text-xs mt-1" style={{ color: 'var(--slate)' }}>{sub}</p>
-      )}
-    </Panel>
-  )
-}
-
-function ProgressBar({ value, max, color = 'var(--brick)' }: { value: number; max: number; color?: string }) {
-  const pct = max > 0 ? Math.min((value / max) * 100, 100) : 0
-  return (
-    <div className="w-full rounded-full h-2" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}>
-      <div
-        className="h-2 rounded-full transition-all duration-700"
-        style={{ width: `${pct}%`, backgroundColor: color }}
-      />
+    <div className="rounded-lg p-4" style={{ border: '1px solid rgba(255,255,255,0.12)', backgroundColor: 'rgba(255,255,255,0.02)' }}>
+      {children}
     </div>
   )
 }
 
-function Badge({ label, color }: { label: string; color: string }) {
+function Stat({ label, value }: { label: string; value: number | string }) {
   return (
-    <span
-      className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-      style={{ backgroundColor: `${color}22`, color }}
-    >
-      {label}
-    </span>
+    <Card>
+      <p className="text-[13px] mb-1" style={{ color: 'var(--slate)' }}>{label}</p>
+      <p className="text-2xl font-semibold tabular-nums" style={{ color: 'var(--cream)' }}>{value}</p>
+    </Card>
   )
 }
 
-function statusColor(s: string) {
-  const m: Record<string, string> = {
-    active: 'var(--gold)',
-    draft: 'var(--slate)',
-    inactive: '#666',
-    scheduled: 'var(--gold)',
-    completed: '#4ade80',
-    cancelled: '#ef4444',
-  }
-  return m[s] ?? 'var(--slate)'
+function ProgressBar({ value, max }: { value: number; max: number }) {
+  const pct = max > 0 ? Math.min((value / max) * 100, 100) : 0
+  return (
+    <div className="w-full rounded-full h-1.5" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
+      <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, backgroundColor: '#8b5cf6' }} />
+    </div>
+  )
 }
 
 function statusLabel(s: string) {
@@ -152,7 +121,6 @@ export default function DashboardPage() {
   const deviceId = useRef<string>('')
 
   // ─ UI state
-  const [bannerDismissed, setBannerDismissed] = useState(false)
   const [loading, setLoading] = useState(true)
 
   // ─── Fetch all dashboard data ────────────────────────────────────────────
@@ -261,9 +229,6 @@ export default function DashboardPage() {
     }
     deviceId.current = id
 
-    // Banner dismissed?
-    setBannerDismissed(localStorage.getItem('loopr_banner_dismissed') === '1')
-
     // Checklist from localStorage (fast render before Supabase)
     const lsKey = `loopr_checklist_${TODAY}`
     const lsData = localStorage.getItem(lsKey)
@@ -328,425 +293,192 @@ export default function DashboardPage() {
     if (editingCallGoal) callGoalInputRef.current?.focus()
   }, [editingCallGoal])
 
-  // ─── Dismiss banner ──────────────────────────────────────────────────────
-  const dismissBanner = () => {
-    setBannerDismissed(true)
-    localStorage.setItem('loopr_banner_dismissed', '1')
-  }
-
-  // ─── Loading skeleton ────────────────────────────────────────────────────
+  // ─── Loading ─────────────────────────────────────────────────────────────
   if (loading) {
-    return (
-      <div className="space-y-6">
-        <Panel padding="px-5 py-4" magic={false}>
-          <div className="h-4 w-48 rounded animate-pulse" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }} />
-          <div className="h-8 w-80 rounded mt-2 animate-pulse" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }} />
-        </Panel>
-        <div className="flex flex-wrap gap-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <Panel key={i} padding="p-4" className="flex-1 min-w-[130px] h-24 animate-pulse" magic={false} />
-          ))}
-        </div>
-      </div>
-    )
+    return <p className="text-sm" style={{ color: 'var(--slate)' }}>Hämtar dagens läge…</p>
   }
 
   // ─── Derived values ───────────────────────────────────────────────────────
   const pipelineMax = Math.max(...Object.values(stats.pipeline), 1)
+  const pipelineEmpty = Object.values(stats.pipeline).every(v => v === 0)
   const checklistDone = CHECKLIST_ITEMS.filter(i => checklist[i.key]).length
   const callsLeft = Math.max(0, callGoal - stats.todayCalls)
   const proposalsLeft = Math.max(0, proposalGoal - stats.todayProposals)
+  const empties = [
+    activity.length === 0 && 'aktiviteter idag',
+    meetings.length === 0 && 'planerade möten',
+    agents.length === 0 && 'agenter',
+  ].filter(Boolean) as string[]
 
   // ─── Render ───────────────────────────────────────────────────────────────
   return (
-    <div className="space-y-6 pb-8">
+    <div className="space-y-5 pb-8 max-w-5xl">
 
-      {/* Particles test layer — sits between ColorBends (z:0) and content (z:10) */}
-      <Particles
-        particleColors={['#A855F7', '#3B82F6', '#2DD4BF']}
-        particleCount={200}
-        particleSpread={10}
-        speed={0.1}
-        particleBaseSize={100}
-        moveParticlesOnHover={true}
-        alphaParticles={false}
-        disableRotation={false}
-      />
-
-      {/* ── 1. HERO ─────────────────────────────────────────────────────── */}
-      <div>
-        <h1
-          className="text-3xl font-bold"
-          style={{ fontFamily: 'Arial, Helvetica, sans-serif', color: 'var(--cream)' }}
-        >
-          Välkommen{displayName ? `, ${displayName}` : ''} — dags att lägga i växeln.
-        </h1>
-        <p className="mt-1 text-sm" style={{ color: 'var(--slate)' }}>
-          Ditt team jobbar. Här är vad som hänt idag.
-        </p>
-      </div>
-
-      {/* ── 2. ONBOARDING BANNER ─────────────────────────────────────────── */}
-      {!bannerDismissed && (
-        <Panel padding="px-5 py-4" className="flex items-center justify-between gap-4" enableTilt={false}>
-          <div className="flex items-center gap-4">
-            <span className="text-2xl">🎓</span>
-            <div>
-              <p className="font-semibold" style={{ color: 'var(--cream)' }}>
-                Titta på din kostnadsfria Loopr-utbildning
-              </p>
-              <p className="text-xs mt-0.5" style={{ color: 'var(--slate)' }}>
-                Lär dig plattformen på under 30 minuter.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/utbildning"
-              className="px-4 py-2 rounded-lg text-sm font-semibold transition-opacity hover:opacity-80"
-              style={{ backgroundColor: 'var(--brick)', color: 'var(--cream)' }}
-            >
-              Watch Now
-            </Link>
-            <button
-              onClick={dismissBanner}
-              className="text-lg leading-none transition-opacity hover:opacity-60"
-              style={{ color: 'var(--slate)' }}
-              aria-label="Stäng"
-            >
-              ✕
-            </button>
-          </div>
-        </Panel>
-      )}
+      <h1 className="text-2xl font-semibold" style={{ color: 'var(--cream)' }}>
+        Idag{displayName ? ` · ${displayName}` : ''}
+      </h1>
 
       {(loadError || goalError) && (
-        <Panel padding="px-5 py-3" magic={false}>
-          {loadError && <p className="text-sm" style={{ color: '#ef4444' }}>⚠️ {loadError}</p>}
-          {goalError && <p className="text-sm" style={{ color: '#fbbf24' }}>⚠️ {goalError}</p>}
-        </Panel>
+        <Card>
+          {loadError && <p className="text-sm" style={{ color: '#fca5a5' }}>{loadError}</p>}
+          {goalError && <p className="text-sm" style={{ color: '#fcd34d' }}>{goalError}</p>}
+        </Card>
       )}
 
-      {/* ── 3. SEX STATISTIKKORT ─────────────────────────────────────────── */}
-      <div className="flex flex-wrap gap-3">
-        <StatCard label="Dagens Samtal" value={stats.todayCalls} goal={callGoal} />
-        <StatCard label="Möten" value={stats.meetingLeads} />
-        <StatCard label="Aktiva Kunder" value={stats.activeClients} />
-        <StatCard
-          label="MRR"
-          value={kr(stats.mrr)}
-          sub={stats.mrr === 0 ? 'Inga återkommande fakturor betalda' : 'Betalda återkommande fakturor'}
+      {/* Mål: samtal och förslag. Siffran efter / går att klicka för att ändra mål. */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <GoalCard
+          label="Samtal idag" value={stats.todayCalls} goal={callGoal}
+          editing={editingCallGoal} input={callGoalInput} inputRef={callGoalInputRef}
+          onInput={setCallGoalInput} onSave={saveCallGoal}
+          onEdit={() => { setEditingCallGoal(true); setCallGoalInput(String(callGoal)) }}
+          note={callsLeft === 0 ? 'Målet är nått.' : `${callsLeft} kvar till målet`}
+          ariaLabel="Dagligt samtalsmål"
         />
-        <StatCard
-          label="Bruttointäkt"
-          value={kr(stats.grossRevenue)}
-          sub={stats.grossRevenue === 0 ? 'Ingen faktura markerad betald än' : 'Alla betalda fakturor'}
+        <GoalCard
+          label="Förslag idag" value={stats.todayProposals} goal={proposalGoal}
+          editing={editingGoal} input={goalInput} inputRef={goalInputRef}
+          onInput={setGoalInput} onSave={saveGoal}
+          onEdit={() => { setEditingGoal(true); setGoalInput(String(proposalGoal)) }}
+          note={proposalsLeft === 0 ? 'Målet är nått.' : `${proposalsLeft} kvar till målet`}
+          ariaLabel="Dagligt förslagsmål"
         />
-        <StatCard label="Skickade Förslag" value={stats.todayProposals} goal={proposalGoal} />
       </div>
 
-      {/* ── 4. MÅL-WIDGETS ───────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {/* Dagligt Samtalsmål */}
-        <Panel padding="p-5" className="space-y-3" tiltMaxAngle={4}>
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-[10px] tracking-widest uppercase mb-1" style={{ color: 'var(--slate)' }}>
-                Dagligt Samtalsmål
-              </p>
-              <div className="flex items-baseline gap-2">
-                <p className="text-2xl font-bold" style={{ fontFamily: 'Arial, Helvetica, sans-serif', color: 'var(--cream)' }}>
-                  {stats.todayCalls} /
-                </p>
-                {editingCallGoal ? (
-                  <input
-                    ref={callGoalInputRef}
-                    type="number"
-                    min={1}
-                    value={callGoalInput}
-                    onChange={e => setCallGoalInput(e.target.value)}
-                    onBlur={saveCallGoal}
-                    onKeyDown={e => e.key === 'Enter' && saveCallGoal()}
-                    className="w-12 text-xl font-bold bg-transparent border-b outline-none text-center"
-                    style={{ color: 'var(--brick)', borderColor: 'var(--brick)' }}
-                    aria-label="Dagligt samtalsmål"
-                  />
-                ) : (
-                  <button
-                    onClick={() => { setEditingCallGoal(true); setCallGoalInput(String(callGoal)) }}
-                    className="text-2xl font-bold hover:opacity-70 transition-opacity underline decoration-dotted"
-                    style={{ fontFamily: 'Arial, Helvetica, sans-serif', color: 'var(--cream)', textDecorationColor: 'var(--slate)' }}
-                    title="Klicka för att redigera mål"
-                  >
-                    {callGoal}
-                  </button>
-                )}
-              </div>
-            </div>
-            <span className="text-2xl">📞</span>
-          </div>
-          <ProgressBar value={stats.todayCalls} max={callGoal} />
-          <p className="text-xs" style={{ color: 'var(--slate)' }}>
-            {callsLeft === 0
-              ? '🎉 Mål uppnått idag!'
-              : `${callsLeft} fler samtal — klicka på siffran för att ändra mål`}
-          </p>
-        </Panel>
-
-        {/* Dagligt Förslagsmål */}
-        <Panel padding="p-5" className="space-y-3" tiltMaxAngle={4}>
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-[10px] tracking-widest uppercase mb-1" style={{ color: 'var(--slate)' }}>
-                Dagligt Förslagsmål
-              </p>
-              <div className="flex items-baseline gap-2">
-                <p className="text-2xl font-bold" style={{ fontFamily: 'Arial, Helvetica, sans-serif', color: 'var(--cream)' }}>
-                  {stats.todayProposals} /
-                </p>
-                {editingGoal ? (
-                  <input
-                    ref={goalInputRef}
-                    type="number"
-                    min={1}
-                    value={goalInput}
-                    onChange={e => setGoalInput(e.target.value)}
-                    onBlur={saveGoal}
-                    onKeyDown={e => e.key === 'Enter' && saveGoal()}
-                    className="w-12 text-xl font-bold bg-transparent border-b outline-none text-center"
-                    style={{ color: 'var(--brick)', borderColor: 'var(--brick)' }}
-                  />
-                ) : (
-                  <button
-                    onClick={() => { setEditingGoal(true); setGoalInput(String(proposalGoal)) }}
-                    className="text-2xl font-bold hover:opacity-70 transition-opacity underline decoration-dotted"
-                    style={{ fontFamily: 'Arial, Helvetica, sans-serif', color: 'var(--cream)', textDecorationColor: 'var(--slate)' }}
-                    title="Klicka för att redigera mål"
-                  >
-                    {proposalGoal}
-                  </button>
-                )}
-              </div>
-            </div>
-            <span className="text-2xl">📄</span>
-          </div>
-          <ProgressBar value={stats.todayProposals} max={proposalGoal} />
-          <p className="text-xs" style={{ color: 'var(--slate)' }}>
-            {proposalsLeft === 0
-              ? '🎉 Mål uppnått idag!'
-              : `${proposalsLeft} förslag kvar — klicka på siffran för att ändra mål`}
-          </p>
-        </Panel>
+      {/* Övriga siffror. MRR och intäkt visas först när det finns betalda fakturor. */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <Stat label="Möten" value={stats.meetingLeads} />
+        <Stat label="Aktiva kunder" value={stats.activeClients} />
+        {stats.mrr > 0 && <Stat label="MRR" value={kr(stats.mrr)} />}
+        {stats.grossRevenue > 0 && <Stat label="Intäkt" value={kr(stats.grossRevenue)} />}
       </div>
 
-      {/* ── 5. PROMO-BANNERS ─────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Panel padding="p-5" className="flex items-center justify-between gap-4" enableTilt={false}>
-          <div>
-            <p className="text-xs tracking-widest mb-1" style={{ color: 'var(--gold)' }}>KOM IGÅNG</p>
-            <p className="font-semibold" style={{ color: 'var(--cream)' }}>
-              Samla in din första betalning
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--slate)' }}>
-              Skicka en betallänk till en klient idag.
-            </p>
-          </div>
-          <Link
-            href="/skicka-betalningar"
-            className="shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-opacity hover:opacity-80"
-            style={{ backgroundColor: 'rgba(201,162,75,0.15)', color: 'var(--gold)', border: '1px solid rgba(201,162,75,0.3)' }}
-          >
-            Go →
-          </Link>
-        </Panel>
-
-        <Panel padding="p-5" className="flex items-center justify-between gap-4" enableTilt={false}>
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <p className="text-xs tracking-widest" style={{ color: 'var(--brick)' }}>SPEED-TO-LEAD</p>
-              <span
-                className="text-[9px] font-bold px-1.5 py-0.5 rounded"
-                style={{ backgroundColor: 'var(--brick)', color: 'var(--cream)' }}
-              >
-                NY
-              </span>
-            </div>
-            <p className="font-semibold" style={{ color: 'var(--cream)' }}>
-              Bygg din Speed-to-Lead-agent
-            </p>
-            <p className="text-xs mt-1" style={{ color: 'var(--slate)' }}>
-              Sälj för 10 000+ kr/mån med automatisk leadkvalificering.
-            </p>
-          </div>
-          <Link
-            href="/speed-to-lead"
-            className="shrink-0 px-4 py-2 rounded-lg text-sm font-semibold transition-opacity hover:opacity-80"
-            style={{ backgroundColor: 'rgba(168,85,247,0.2)', color: 'var(--brick)', border: '1px solid rgba(168,85,247,0.3)' }}
-          >
-            Build it →
-          </Link>
-        </Panel>
-      </div>
-
-      {/* ── 6. DAGENS CHECKLISTA ─────────────────────────────────────────── */}
-      <Panel padding="p-5" enableTilt={false}>
-        <div className="flex items-center justify-between mb-4">
-          <p className="font-semibold" style={{ color: 'var(--cream)' }}>
-            Dagens checklista
+      {/* Checklistan, kompakt: en rad med fyra bockar. */}
+      <Card>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <p className="text-sm font-medium" style={{ color: 'var(--cream)' }}>
+            Checklista {checklistDone}/{CHECKLIST_ITEMS.length}
           </p>
-          <p className="text-xs" style={{ color: 'var(--slate)' }}>
-            {checklistDone}/{CHECKLIST_ITEMS.length} klara
-          </p>
-        </div>
-        <div className="space-y-3">
           {CHECKLIST_ITEMS.map(item => (
-            <button
-              key={item.key}
-              onClick={() => toggleChecklist(item.key)}
-              className="w-full flex items-center gap-3 text-left transition-opacity hover:opacity-80"
-            >
-              <div
-                className="w-5 h-5 rounded flex items-center justify-center shrink-0 transition-all"
-                style={{
-                  backgroundColor: checklist[item.key] ? 'var(--brick)' : 'transparent',
-                  border: `2px solid ${checklist[item.key] ? 'var(--brick)' : 'rgba(255,255,255,0.2)'}`,
-                }}
-              >
-                {checklist[item.key] && (
-                  <span className="text-xs text-white font-bold">✓</span>
-                )}
-              </div>
-              <span
-                className="text-sm"
-                style={{
-                  color: checklist[item.key] ? 'var(--slate)' : 'var(--cream)',
-                  textDecoration: checklist[item.key] ? 'line-through' : 'none',
-                }}
-              >
-                {item.label}
-              </span>
-            </button>
+            <label key={item.key} className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: checklist[item.key] ? 'var(--slate)' : 'var(--cream)' }}>
+              <input
+                type="checkbox"
+                checked={!!checklist[item.key]}
+                onChange={() => toggleChecklist(item.key)}
+                className="w-4 h-4 accent-[#6d28d9]"
+              />
+              {item.label}
+            </label>
           ))}
         </div>
-        {checklistDone === CHECKLIST_ITEMS.length && (
-          <p className="mt-4 text-sm text-center" style={{ color: 'var(--gold)' }}>
-            🌟 Alla uppgifter klara för idag!
-          </p>
-        )}
-      </Panel>
+      </Card>
 
-      {/* ── 7. PIPELINE OVERVIEW ─────────────────────────────────────────── */}
-      <Panel padding="p-5" enableTilt={false}>
-        <p className="font-semibold mb-4" style={{ color: 'var(--cream)' }}>
-          Pipeline Overview
-        </p>
-        {Object.values(stats.pipeline).every(v => v === 0) || Object.keys(stats.pipeline).length === 0 ? (
-          <p className="text-sm" style={{ color: 'var(--slate)' }}>Inga leads i pipeline än.</p>
+      <Card>
+        <p className="text-sm font-medium mb-3" style={{ color: 'var(--cream)' }}>Pipeline</p>
+        {pipelineEmpty ? (
+          <p className="text-sm" style={{ color: 'var(--slate)' }}>Inga leads i pipeline.</p>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2">
             {PIPELINE_STATUSES.map(({ key, label }) => {
               const count = stats.pipeline[key] ?? 0
               return (
                 <div key={key} className="flex items-center gap-3">
-                  <span className="text-xs w-20 shrink-0" style={{ color: 'var(--slate)' }}>{label}</span>
-                  <div className="flex-1">
-                    <ProgressBar value={count} max={pipelineMax} color="var(--brick)" />
-                  </div>
-                  <span className="text-xs w-6 text-right shrink-0" style={{ color: 'var(--cream)' }}>
-                    {count}
-                  </span>
+                  <span className="text-[13px] w-28 shrink-0" style={{ color: 'var(--slate)' }}>{label}</span>
+                  <div className="flex-1"><ProgressBar value={count} max={pipelineMax} /></div>
+                  <span className="text-[13px] w-6 text-right shrink-0" style={{ color: 'var(--cream)' }}>{count}</span>
                 </div>
               )
             })}
           </div>
         )}
-      </Panel>
+      </Card>
 
-      {/* ── 8. TRE KOLUMNER ──────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-        {/* Dagens Aktivitet */}
-        <Panel padding="p-5" tiltMaxAngle={6}>
-          <p className="font-semibold mb-4" style={{ color: 'var(--cream)' }}>Dagens Aktivitet</p>
-          {activity.length === 0 ? (
-            <p className="text-sm" style={{ color: 'var(--slate)' }}>Inga aktiviteter än.</p>
-          ) : (
-            <ul className="space-y-3">
-              {activity.map(a => (
-                <li key={a.id} className="flex items-start gap-2">
-                  <span
-                    className="mt-0.5 w-1.5 h-1.5 rounded-full shrink-0"
-                    style={{ backgroundColor: 'var(--brick)', marginTop: '6px' }}
-                  />
-                  <div>
+      {(activity.length > 0 || meetings.length > 0 || agents.length > 0) && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {activity.length > 0 && (
+            <Card>
+              <p className="text-sm font-medium mb-3" style={{ color: 'var(--cream)' }}>Aktivitet</p>
+              <ul className="space-y-2">
+                {activity.map(a => (
+                  <li key={a.id}>
                     <p className="text-sm" style={{ color: 'var(--cream)' }}>{a.description}</p>
-                    <p className="text-xs" style={{ color: 'var(--slate)' }}>{timeAgo(a.created_at)}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                    <p className="text-[13px]" style={{ color: 'var(--slate)' }}>{timeAgo(a.created_at)}</p>
+                  </li>
+                ))}
+              </ul>
+            </Card>
           )}
-        </Panel>
-
-        {/* Kommande Möten */}
-        <Panel padding="p-5" tiltMaxAngle={6}>
-          <p className="font-semibold mb-4" style={{ color: 'var(--cream)' }}>Kommande Möten</p>
-          {meetings.length === 0 ? (
-            <p className="text-sm" style={{ color: 'var(--slate)' }}>Inga planerade möten.</p>
-          ) : (
-            <ul className="space-y-3">
-              {meetings.map(m => (
-                <li key={m.id}>
-                  <p className="text-sm font-medium" style={{ color: 'var(--cream)' }}>{m.title}</p>
-                  <div className="flex items-center gap-2 mt-1">
-                    <p className="text-xs" style={{ color: 'var(--slate)' }}>{formatMeetingTime(m.scheduled_at)}</p>
-                    <Badge label={statusLabel(m.status)} color={statusColor(m.status)} />
-                  </div>
-                </li>
-              ))}
-            </ul>
+          {meetings.length > 0 && (
+            <Card>
+              <p className="text-sm font-medium mb-3" style={{ color: 'var(--cream)' }}>Kommande möten</p>
+              <ul className="space-y-2">
+                {meetings.map(m => (
+                  <li key={m.id}>
+                    <p className="text-sm" style={{ color: 'var(--cream)' }}>{m.title}</p>
+                    <p className="text-[13px]" style={{ color: 'var(--slate)' }}>
+                      {formatMeetingTime(m.scheduled_at)} · {statusLabel(m.status)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </Card>
           )}
-        </Panel>
-
-        {/* Mina Agenter */}
-        <Panel padding="p-5" tiltMaxAngle={6}>
-          <div className="flex items-center justify-between mb-4">
-            <p className="font-semibold" style={{ color: 'var(--cream)' }}>Mina Agenter</p>
-            <Link
-              href="/ai-agents"
-              className="text-xs hover:opacity-70 transition-opacity"
-              style={{ color: 'var(--brick)' }}
-            >
-              Visa alla →
-            </Link>
-          </div>
-          {agents.length === 0 ? (
-            <div className="text-center py-4">
-              <p className="text-sm mb-2" style={{ color: 'var(--slate)' }}>Inga agenter skapade än.</p>
-              <Link
-                href="/ai-agents"
-                className="text-xs font-semibold hover:opacity-80 transition-opacity"
-                style={{ color: 'var(--brick)' }}
-              >
-                + Skapa din första agent
-              </Link>
-            </div>
-          ) : (
-            <ul className="space-y-3">
-              {agents.map(a => (
-                <li key={a.id} className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-base">🤖</span>
-                    <p className="text-sm" style={{ color: 'var(--cream)' }}>{a.name}</p>
-                  </div>
-                  <Badge label={statusLabel(a.status)} color={statusColor(a.status)} />
-                </li>
-              ))}
-            </ul>
+          {agents.length > 0 && (
+            <Card>
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-sm font-medium" style={{ color: 'var(--cream)' }}>Agenter</p>
+                <Link href="/ai-agents" className="text-[13px] underline" style={{ color: 'var(--cream)' }}>Visa alla</Link>
+              </div>
+              <ul className="space-y-2">
+                {agents.map(a => (
+                  <li key={a.id} className="flex items-center justify-between gap-3 text-sm">
+                    <span style={{ color: 'var(--cream)' }}>{a.name}</span>
+                    <span className="text-[13px]" style={{ color: 'var(--slate)' }}>{statusLabel(a.status)}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
           )}
-        </Panel>
-      </div>
+        </div>
+      )}
 
+      {empties.length > 0 && (
+        <p className="text-[13px]" style={{ color: 'var(--slate)' }}>
+          Inga {empties.join(', ')}.
+        </p>
+      )}
     </div>
+  )
+}
+
+function GoalCard(props: {
+  label: string; value: number; goal: number; editing: boolean; input: string
+  inputRef: React.RefObject<HTMLInputElement | null>; onInput: (v: string) => void
+  onSave: () => void; onEdit: () => void; note: string; ariaLabel: string
+}) {
+  return (
+    <Card>
+      <p className="text-[13px] mb-1" style={{ color: 'var(--slate)' }}>{props.label}</p>
+      <div className="flex items-baseline gap-1.5 mb-3">
+        <span className="text-3xl font-semibold tabular-nums" style={{ color: 'var(--cream)' }}>{props.value}</span>
+        <span className="text-xl" style={{ color: 'var(--slate)' }}>/</span>
+        {props.editing ? (
+          <input
+            ref={props.inputRef} type="number" min={1} value={props.input}
+            onChange={e => props.onInput(e.target.value)} onBlur={props.onSave}
+            onKeyDown={e => e.key === 'Enter' && props.onSave()}
+            className="w-14 text-xl bg-transparent border-b outline-none text-center"
+            style={{ color: 'var(--cream)', borderColor: '#8b5cf6' }}
+            aria-label={props.ariaLabel}
+          />
+        ) : (
+          <button onClick={props.onEdit} className="text-xl underline decoration-dotted tabular-nums" style={{ color: 'var(--cream)' }} title="Ändra mål">
+            {props.goal}
+          </button>
+        )}
+      </div>
+      <ProgressBar value={props.value} max={props.goal} />
+      <p className="text-[13px] mt-2" style={{ color: 'var(--slate)' }}>{props.note}</p>
+    </Card>
   )
 }
