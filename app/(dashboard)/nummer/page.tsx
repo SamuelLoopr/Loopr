@@ -37,7 +37,7 @@ export default function NummerPage() {
       {!rows && !error && <p className="text-white/50">Hämtar…</p>}
 
       {rows && (
-        <div className="rounded-lg p-4 overflow-x-auto" style={{ border: '1px solid rgba(255,255,255,0.12)' }}>
+        <div className="rounded-lg p-4 overflow-x-auto" style={{ border: '1px solid var(--line)' }}>
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="text-white/50">

@@ -47,7 +47,7 @@ interface Activity { id: string; description: string; created_at: string }
 // Platta kort: tunn kant, ingen skugga, inga effekter.
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-lg p-4" style={{ border: '1px solid rgba(255,255,255,0.12)', backgroundColor: 'rgba(255,255,255,0.02)' }}>
+    <div className="rounded-lg p-4" style={{ border: '1px solid var(--line)', backgroundColor: 'var(--surface)' }}>
       {children}
     </div>
   )
@@ -65,8 +65,8 @@ function Stat({ label, value }: { label: string; value: number | string }) {
 function ProgressBar({ value, max }: { value: number; max: number }) {
   const pct = max > 0 ? Math.min((value / max) * 100, 100) : 0
   return (
-    <div className="w-full rounded-full h-1.5" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
-      <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, backgroundColor: '#8b5cf6' }} />
+    <div className="w-full rounded-full h-1.5" style={{ backgroundColor: 'var(--line)' }}>
+      <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, backgroundColor: 'var(--accent-text)' }} />
     </div>
   )
 }
@@ -320,7 +320,7 @@ export default function DashboardPage() {
 
       {(loadError || goalError) && (
         <Card>
-          {loadError && <p className="text-sm" style={{ color: '#fca5a5' }}>{loadError}</p>}
+          {loadError && <p className="text-sm" style={{ color: 'var(--bad)' }}>{loadError}</p>}
           {goalError && <p className="text-sm" style={{ color: '#fcd34d' }}>{goalError}</p>}
         </Card>
       )}
@@ -365,7 +365,7 @@ export default function DashboardPage() {
                 type="checkbox"
                 checked={!!checklist[item.key]}
                 onChange={() => toggleChecklist(item.key)}
-                className="w-4 h-4 accent-[#6d28d9]"
+                className="w-4 h-4 accent-[var(--accent)]"
               />
               {item.label}
             </label>
@@ -468,7 +468,7 @@ function GoalCard(props: {
             onChange={e => props.onInput(e.target.value)} onBlur={props.onSave}
             onKeyDown={e => e.key === 'Enter' && props.onSave()}
             className="w-14 text-xl bg-transparent border-b outline-none text-center"
-            style={{ color: 'var(--cream)', borderColor: '#8b5cf6' }}
+            style={{ color: 'var(--cream)', borderColor: 'var(--accent)' }}
             aria-label={props.ariaLabel}
           />
         ) : (

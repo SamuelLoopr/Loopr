@@ -4,6 +4,7 @@ import Link from 'next/link'
 import BrandLogo from '@/app/components/BrandLogo'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { OPERATOR_THEME } from '@/lib/operator-theme'
 import SignOutButton from './SignOutButton'
 
 interface NavItem {
@@ -69,7 +70,7 @@ export default function Sidebar() {
 
   const linkStyle = (active: boolean) => ({
     color: active ? 'var(--cream)' : 'var(--slate)',
-    backgroundColor: active ? 'rgba(139,92,246,0.18)' : 'transparent',
+    backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
   })
 
   const nav = (
@@ -103,7 +104,7 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div className="mt-6 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+      <div className="mt-6 pt-4" style={{ borderTop: '1px solid var(--line)' }}>
         <Link href="/profile" className="block px-3 py-2 rounded-md text-sm" style={linkStyle(pathname === '/profile')}>
           Profil
         </Link>
@@ -119,15 +120,15 @@ export default function Sidebar() {
       {/* Mobil: smal rad överst med logga och menyknapp. */}
       <header
         className="md:hidden flex items-center justify-between px-4 h-14 shrink-0"
-        style={{ backgroundColor: 'var(--ink)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}
+        style={{ backgroundColor: 'var(--ink)', borderBottom: '1px solid var(--line)' }}
       >
-        <Link href="/dashboard" aria-label="Till dashboarden"><BrandLogo tone="dark" height={24} /></Link>
+        <Link href="/dashboard" aria-label="Till dashboarden"><BrandLogo tone={OPERATOR_THEME} height={24} /></Link>
         <button
           onClick={() => setOpen(o => !o)}
           aria-expanded={open}
           aria-controls="mobilmeny"
           className="px-3 py-1.5 rounded-md text-sm"
-          style={{ color: 'var(--cream)', border: '1px solid rgba(255,255,255,0.2)' }}
+          style={{ color: 'var(--cream)', border: '1px solid var(--line)' }}
         >
           {open ? 'Stäng' : 'Meny'}
         </button>
@@ -145,10 +146,10 @@ export default function Sidebar() {
       {/* Dator: fast meny till vänster. */}
       <aside
         className="hidden md:flex flex-col h-full w-60 shrink-0 py-6 px-3 overflow-y-auto"
-        style={{ backgroundColor: 'var(--ink)', borderRight: '1px solid rgba(255,255,255,0.1)' }}
+        style={{ backgroundColor: 'var(--ink)', borderRight: '1px solid var(--line)' }}
       >
         <Link href="/dashboard" aria-label="Till dashboarden" className="px-3 mb-8 block">
-          <BrandLogo tone="dark" height={28} />
+          <BrandLogo tone={OPERATOR_THEME} height={28} />
         </Link>
         {nav}
       </aside>

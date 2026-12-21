@@ -1,4 +1,5 @@
 'use client'
+import { OPERATOR_THEME, OPERATOR_THEMES } from '@/lib/operator-theme'
 
 import { Suspense, useEffect, useState } from 'react'
 import BrandLogo from '@/app/components/BrandLogo'
@@ -113,8 +114,8 @@ function LoginForm() {
     width: '100%',
     padding: '12px 14px',
     borderRadius: 12,
-    border: '1px solid rgba(255,255,255,0.14)',
-    backgroundColor: 'rgba(255,255,255,0.04)',
+    border: '1px solid var(--line)',
+    backgroundColor: 'var(--surface)',
     color: 'var(--cream)',
     fontSize: 15,
     outline: 'none',
@@ -125,13 +126,13 @@ function LoginForm() {
     fontSize: 12,
     fontWeight: 600,
     letterSpacing: '0.04em',
-    color: '#A3ADB8',
+    color: 'var(--slate)',
     marginBottom: 7,
   }
 
   if (checkingSession) {
     return (
-      <p style={{ color: '#A3ADB8', fontSize: 14, textAlign: 'center' }}>
+      <p style={{ color: 'var(--slate)', fontSize: 14, textAlign: 'center' }}>
         Kontrollerar session…
       </p>
     )
@@ -152,8 +153,8 @@ function LoginForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="du@företag.se"
           style={field}
-          onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--brick)')}
-          onBlur={(e) => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.14)')}
+          onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--accent-text)')}
+          onBlur={(e) => (e.currentTarget.style.borderColor = 'var(--line)')}
         />
       </div>
 
@@ -170,8 +171,8 @@ function LoginForm() {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
           style={field}
-          onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--brick)')}
-          onBlur={(e) => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.14)')}
+          onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--accent-text)')}
+          onBlur={(e) => (e.currentTarget.style.borderColor = 'var(--line)')}
         />
       </div>
 
@@ -184,9 +185,9 @@ function LoginForm() {
             borderRadius: 10,
             fontSize: 13.5,
             lineHeight: 1.5,
-            color: '#fecaca',
-            backgroundColor: 'rgba(248,113,113,0.1)',
-            border: '1px solid rgba(248,113,113,0.28)',
+            color: 'var(--bad)',
+            backgroundColor: 'var(--bad-soft)',
+            border: '1px solid var(--bad-line)',
           }}
         >
           {error}
@@ -224,7 +225,10 @@ export default function LoginPage() {
         alignItems: 'center',
         justifyContent: 'center',
         padding: '24px 16px',
-      }}
+        ...OPERATOR_THEMES[OPERATOR_THEME],
+        backgroundColor: 'var(--ink)',
+        color: 'var(--cream)',
+      } as React.CSSProperties}
     >
       <div
         style={{
@@ -233,11 +237,11 @@ export default function LoginPage() {
           padding: '34px 30px',
           borderRadius: 12,
           backgroundColor: 'var(--ink)',
-          border: '1px solid rgba(255,255,255,0.14)',
+          border: '1px solid var(--line)',
         }}
       >
         <div style={{ marginBottom: 26 }}>
-          <BrandLogo tone="dark" height={34} />
+          <BrandLogo tone={OPERATOR_THEME} height={34} />
           <h1
             style={{
               fontSize: 22,
@@ -248,14 +252,14 @@ export default function LoginPage() {
           >
             Logga in
           </h1>
-          <p style={{ fontSize: 13.5, lineHeight: 1.55, color: '#A3ADB8', margin: 0 }}>
+          <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--slate)', margin: 0 }}>
             Dashboarden är privat. Logga in med kontot du fått tilldelat.
           </p>
         </div>
 
         <Suspense
           fallback={
-            <p style={{ color: '#A3ADB8', fontSize: 14, textAlign: 'center' }}>
+            <p style={{ color: 'var(--slate)', fontSize: 14, textAlign: 'center' }}>
               Laddar…
             </p>
           }

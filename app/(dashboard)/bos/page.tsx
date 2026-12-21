@@ -67,7 +67,7 @@ async function loadCalls(): Promise<CallAgg[]> {
 }
 
 // Platt kort: tunn kant, ingen skugga eller effekt.
-const FLAT = { border: '1px solid rgba(255,255,255,0.12)', backgroundColor: 'rgba(255,255,255,0.02)' }
+const FLAT = { border: '1px solid var(--line)', backgroundColor: 'var(--surface)' }
 
 export default function BosListPage() {
   const [rows, setRows] = useState<Row[]>([])
@@ -175,7 +175,7 @@ export default function BosListPage() {
             placeholder="Sök på klient eller agent…"
             className="flex-1 min-w-[220px]"
             style={{
-              backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
+              backgroundColor: 'var(--surface)', border: '1px solid var(--line)',
               color: 'var(--cream)', borderRadius: 8, padding: '9px 13px', fontSize: 14, outline: 'none',
             }}
           />
@@ -212,8 +212,8 @@ export default function BosListPage() {
                   <div
                     className="shrink-0 flex items-center justify-center font-bold"
                     style={{
-                      width: 40, height: 40, borderRadius: 12, fontSize: 16, color: 'var(--brick)',
-                      background: 'rgba(168,85,247,0.15)', border: '1px solid rgba(168,85,247,0.3)',
+                      width: 40, height: 40, borderRadius: 12, fontSize: 16, color: 'var(--cream)',
+                      background: 'var(--surface)', border: '1px solid var(--line)',
                     }}
                   >
                     {r.title.charAt(0).toUpperCase()}
@@ -226,7 +226,7 @@ export default function BosListPage() {
                 {r.openRequests > 0 && (
                   <span
                     className="shrink-0 text-[12px] font-bold px-2.5 py-1 rounded-full"
-                    style={{ backgroundColor: 'var(--brick)', color: 'white' }}
+                    style={{ backgroundColor: 'var(--surface)', color: 'var(--cream)', border: '1px solid var(--line)' }}
                     title="Förfrågningar som klienten inte har följt upp än"
                   >
                     {r.openRequests} vill bli kontaktad{r.openRequests === 1 ? '' : 'e'}
@@ -239,8 +239,8 @@ export default function BosListPage() {
                   <span
                     className="text-[12px] font-semibold px-2 py-1 rounded-md"
                     style={r.clientMode
-                      ? { backgroundColor: 'rgba(59,130,246,0.15)', color: '#93c5fd', border: '1px solid rgba(96,165,250,0.35)' }
-                      : { backgroundColor: 'rgba(255,255,255,0.04)', color: 'var(--slate)', border: '1px solid rgba(255,255,255,0.1)' }}
+                      ? { backgroundColor: 'var(--surface)', color: 'var(--cream)', border: '1px solid var(--line)' }
+                      : { backgroundColor: 'var(--surface)', color: 'var(--slate)', border: '1px solid var(--line)' }}
                   >
                     {r.clientMode ? 'Klientläge' : 'Säljdemo'}
                   </span>
@@ -258,9 +258,9 @@ export default function BosListPage() {
                 >
                   {CRM_GROUPS.map(g => (
                     <div key={g.key} className="rounded-lg py-2" style={{
-                      backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)',
+                      backgroundColor: 'var(--surface)', border: '1px solid var(--surface)',
                     }}>
-                      <p className="text-base font-bold" style={{ color: g.key === 'nya' && r.byGroup[g.key] ? 'var(--brick)' : 'var(--cream)' }}>
+                      <p className="text-base font-bold" style={{ color: g.key === 'nya' && r.byGroup[g.key] ? 'var(--accent-text)' : 'var(--cream)' }}>
                         {r.byGroup[g.key]}
                       </p>
                       <p className="text-[12px] leading-tight px-1" style={{ color: 'var(--slate)' }}>{g.label}</p>
@@ -284,8 +284,8 @@ export default function BosListPage() {
                   href={`/bos/${r.agentId}`}
                   className="flex-1 block text-center rounded-lg font-semibold transition-all"
                   style={{
-                    backgroundColor: 'rgba(168,85,247,0.15)', color: 'var(--brick)',
-                    border: '1px solid rgba(168,85,247,0.25)', padding: '10px 0', fontSize: 13, textDecoration: 'none',
+                    backgroundColor: 'var(--accent)', color: '#fff',
+                    border: '1px solid var(--accent)', padding: '10px 0', fontSize: 13, textDecoration: 'none',
                   }}
                 >
                   {r.shareId ? 'Redigera BOS →' : 'Bygg BOS →'}
@@ -297,7 +297,7 @@ export default function BosListPage() {
                     rel="noopener noreferrer"
                     className="shrink-0 rounded-lg transition-colors"
                     style={{
-                      color: 'var(--slate)', border: '1px solid rgba(255,255,255,0.1)',
+                      color: 'var(--slate)', border: '1px solid var(--line)',
                       padding: '10px 12px', fontSize: 12, textDecoration: 'none',
                     }}
                     title="Öppna klientens sida i en ny flik"
@@ -319,9 +319,9 @@ function Chip({ ok, label }: { ok: boolean; label: string }) {
     <span
       className="text-[12px] px-2 py-1 rounded-md"
       style={{
-        backgroundColor: ok ? 'rgba(168,85,247,0.12)' : 'rgba(255,255,255,0.04)',
-        color: ok ? 'var(--brick)' : 'var(--slate)',
-        border: `1px solid ${ok ? 'rgba(168,85,247,0.25)' : 'rgba(255,255,255,0.07)'}`,
+        backgroundColor: ok ? 'var(--ok-soft)' : 'var(--surface)',
+        color: ok ? 'var(--ok)' : 'var(--slate)',
+        border: `1px solid ${ok ? 'var(--ok-line)' : 'var(--line)'}`,
       }}
     >
       {ok ? '✓' : '○'} {label}
