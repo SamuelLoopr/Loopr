@@ -368,3 +368,5 @@
 .privacy span { color: var(--muted); }
 
 .mailBadgeNeutral { background: var(--accent-soft); color: var(--accent); }
+
+.footerLogo { margin-bottom: 14px; }

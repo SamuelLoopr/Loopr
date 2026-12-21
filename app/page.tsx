@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import BrandLogo from '@/app/components/BrandLogo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Fraunces } from 'next/font/google'
@@ -41,9 +42,9 @@ export const metadata: Metadata = {
     siteName: 'Loopr',
     locale: 'sv_SE',
     type: 'website',
-    images: [{ url: '/og-loopr.png', width: 1200, height: 630, alt: 'Loopr – varje samtal blir besvarat' }],
+    images: [{ url: '/og-looprvoice.png', width: 1200, height: 630, alt: 'Loopr Voice – varje samtal blir besvarat' }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og-loopr.png'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og-looprvoice.png'] },
 }
 
 const STEPS = [
@@ -85,7 +86,7 @@ const JSON_LD = {
       '@type': 'ProfessionalService',
       name: 'Loopr',
       url: SITE_URL,
-      logo: `${SITE_URL}/icon.png`,
+      logo: `${SITE_URL}/apple-icon.png`,
       description: DESCRIPTION,
       telephone: SALES_PHONE_TEL,
       email: CONTACT.email,
@@ -111,7 +112,7 @@ export default function HomePage() {
       <header className={s.header}>
         <div className={`${s.wrap} ${s.headerInner}`}>
           <Link href="/" aria-label="Loopr, till startsidan" className={s.logo}>
-            <Image src="/logo.png" alt="Loopr" width={84} height={31} priority />
+            <BrandLogo height={30} />
           </Link>
           <nav className={s.nav} aria-label="Huvudmeny">
             <a href="#sa-fungerar">Så fungerar det</a>
@@ -402,6 +403,7 @@ export default function HomePage() {
       <footer className={s.footer}>
         <div className={`${s.wrap} ${s.footerGrid}`}>
           <div>
+            <BrandLogo height={28} className={s.footerLogo} />
             <p><strong>{CONTACT.company}</strong></p>
             <p>{CONTACT.person} · {CONTACT.place}</p>
             <p>

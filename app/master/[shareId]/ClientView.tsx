@@ -1,8 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import BrandLogo from '@/app/components/BrandLogo'
 import { FiAlertTriangle, FiRefreshCw } from 'react-icons/fi'
-import LooprLogo from '@/app/components/LooprLogo'
 import { useBookings } from '@/app/components/useBookings'
 import type { ClientStatus } from '@/lib/client-status'
 import type { PublicCall, PublicCallUpdate, PublicCallsResponse } from '@/lib/public-calls'
@@ -347,7 +347,7 @@ export default function ClientView({
       <header className={s.topbar}>
         <div className={s.topbarInner}>
           <div className={s.brand}>
-            <span className={s.logo}><LooprLogo size="sm" /></span>
+            <span className={s.logo}><BrandLogo height={22} /></span>
             <span className={s.brandDivider} aria-hidden="true" />
             <div style={{ minWidth: 0 }}>
               <h1 className={s.businessName}>{name}</h1>
@@ -488,7 +488,7 @@ export default function ClientView({
 
         <footer className={s.footer}>
           <span>Drivs av</span>
-          <LooprLogo size="sm" />
+          <BrandLogo height={18} />
         </footer>
       </main>
 

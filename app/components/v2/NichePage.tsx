@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import BrandLogo from '@/app/components/BrandLogo'
 import Link from 'next/link'
 import { Fraunces } from 'next/font/google'
 import s from './v2.module.css'
@@ -75,7 +75,7 @@ export default function NichePage({ c }: { c: NicheContent }) {
       <header className={s.header}>
         <div className={`${s.wrap} ${s.headerInner}`}>
           <Link href="/" aria-label="Loopr, till startsidan" className={s.logo}>
-            <Image src="/logo.png" alt="Loopr" width={84} height={31} priority />
+            <BrandLogo height={30} />
           </Link>
           <nav className={s.nav} aria-label="Huvudmeny">
             <Link href="/tandvard">Tandvård</Link>
@@ -227,6 +227,7 @@ export default function NichePage({ c }: { c: NicheContent }) {
       <footer className={s.footer}>
         <div className={`${s.wrap} ${s.footerGrid}`}>
           <div>
+            <BrandLogo height={28} className={s.footerLogo} />
             <p><strong>{CONTACT.company}</strong></p>
             <p>{CONTACT.person} · {CONTACT.place}</p>
             <p>

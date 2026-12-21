@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import BrandLogo from '@/app/components/BrandLogo'
 import { usePathname } from 'next/navigation'
-import LooprLogo from './LooprLogo'
 import SignOutButton from './SignOutButton'
 
 interface NavItem {
@@ -72,7 +72,7 @@ export default function Sidebar() {
     >
       {/* Logo */}
       <div className="px-3 mb-8">
-        <LooprLogo size="md" />
+        <BrandLogo tone="dark" height={30} />
         <div className="text-xs mt-1.5" style={{ color: 'var(--slate)' }}>
           AI-receptionist & recensioner
         </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import BrandLogo from '@/app/components/BrandLogo'
 import { Fraunces } from 'next/font/google'
 import s from './site.module.css'
 import { CONTACT, BOOKING_HREF, SALES_PHONE_DISPLAY, SALES_PHONE_TEL } from './config'
@@ -20,7 +20,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <header className={s.header}>
         <div className={`${s.wrap} ${s.headerInner}`}>
           <Link href="/" aria-label="Loopr, till startsidan">
-            <Image src="/logo.png" alt="Loopr" width={84} height={31} priority />
+            <BrandLogo height={30} />
           </Link>
           <a className={s.headerLink} href={`tel:${SALES_PHONE_TEL}`}>
             Ring {SALES_PHONE_DISPLAY}
@@ -51,6 +51,7 @@ function SiteFooter() {
     <footer className={s.footer}>
       <div className={`${s.wrap} ${s.footerGrid}`}>
         <div>
+          <BrandLogo height={28} className={s.footerLogo} />
           <p><strong style={{ color: 'var(--ink)' }}>{CONTACT.company}</strong></p>
           <p>{CONTACT.person} · {CONTACT.place}</p>
           <p>

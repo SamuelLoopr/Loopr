@@ -1,9 +1,9 @@
 'use client'
 
 import { Suspense, useEffect, useState } from 'react'
+import BrandLogo from '@/app/components/BrandLogo'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
-import LooprLogo from '@/app/components/LooprLogo'
 
 // Sign-in page for the dashboard. Public by design — middleware.ts does not
 // gate it, otherwise there would be nowhere to log in from.
@@ -240,7 +240,7 @@ export default function LoginPage() {
         }}
       >
         <div style={{ marginBottom: 26 }}>
-          <LooprLogo size="md" />
+          <BrandLogo tone="dark" height={34} />
           <h1
             style={{
               fontSize: 22,

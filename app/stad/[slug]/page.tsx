@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: 'Loopr',
       locale: 'sv_SE',
       type: 'website',
-      images: [{ url: '/og-loopr.png', width: 1200, height: 630, alt: 'Loopr – varje samtal blir besvarat' }],
+      images: [{ url: '/og-looprvoice.png', width: 1200, height: 630, alt: 'Loopr Voice – varje samtal blir besvarat' }],
     },
   }
 }

@@ -231,3 +231,5 @@
 .cards strong { display: block; font-size: 18px; }
 .cards span { color: var(--muted); font-size: 15px; }
 @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+
+.footerLogo { margin-bottom: 14px; }
