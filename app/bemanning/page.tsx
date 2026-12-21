@@ -14,7 +14,9 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/bemanning` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/bemanning`, locale: 'sv_SE', type: 'website' },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/bemanning`, locale: 'sv_SE', type: 'website',
+    images: [{ url: '/og-bemanning.png', width: 1200, height: 630, alt: 'Loopr Voice' }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og-bemanning.png'] },
 }
 
 const kr = (n: number) => n.toLocaleString('sv-SE')
