@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { publicBaseUrl } from './public-url'
 import { isMissingColumn, isMissingTable } from '@/lib/db-errors'
 import { mentionsHealth } from '@/lib/call-insights'
 import { normalizeE164 } from '@/lib/phone'
@@ -111,7 +112,7 @@ export async function notifySmsReply(supabase: SupabaseClient, agentId: string, 
     console.warn(`[sms-reply] Hoppar över mejl — ${configured.reason}`)
     return
   }
-  const base = process.env.APP_BASE_URL?.trim().replace(/\/$/, '')
+  const base = publicBaseUrl()
   if (!base) {
     console.error('[sms-reply] APP_BASE_URL saknas — hoppar över mejl')
     return

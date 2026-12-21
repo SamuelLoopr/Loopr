@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { publicBaseUrl } from './public-url'
 import { buildCallNotification } from '@/lib/call-notification'
 import { isEmailConfigured, sendEmail } from '@/lib/email'
 import { isMissingColumn } from '@/lib/db-errors'
@@ -70,7 +71,7 @@ export async function notifyCompletedCall(
 
   // Utan absolut bas blir länken i mejlet oanvändbar, så notisen hoppas över
   // hellre än att skickas utan väg tillbaka till samtalet.
-  const base = process.env.APP_BASE_URL?.trim().replace(/\/$/, '')
+  const base = publicBaseUrl()
   if (!base) {
     console.error('[call-notify] APP_BASE_URL saknas — hoppar över notis')
     return

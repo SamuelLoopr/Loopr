@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { publicBaseUrl } from './public-url'
 import { classifySalesCall, type SalesInsight } from '@/lib/sales-insights'
 import { callerSpoke, parseTranscript } from '@/lib/call-transcript'
 import { withoutRolePlay } from '@/lib/sales-roleplay'
@@ -248,7 +249,7 @@ async function notifySamuel(
     console.warn(`[sales-lead] Hoppar över mejl — ${configured.reason}`)
     return
   }
-  const base = process.env.APP_BASE_URL?.trim().replace(/\/$/, '') ?? ''
+  const base = publicBaseUrl() ?? ''
 
   const { data: claimed, error } = await supabase
     .from('sales_calls').update({ notified_at: new Date().toISOString() })

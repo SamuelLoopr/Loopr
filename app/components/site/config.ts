@@ -73,4 +73,4 @@ export const HERO_VIDEO_SOUND = true
 // citatdelen visas inte.
 export const QUOTES: { text: string; who: string }[] = []
 
-export const SITE_URL = 'https://www.tryloopr.se'
+export const SITE_URL = 'https://looprvoice.se'
